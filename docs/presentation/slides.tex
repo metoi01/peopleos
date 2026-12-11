@@ -43,8 +43,8 @@
 \setbeamercolor{normal text}{fg=inkc}
 \setbeamercolor{frametitle}{fg=inkc,bg=}
 \setbeamercolor{structure}{fg=inkc}
-\setbeamertemplate{frametitle}{\vspace*{5mm}{\fontsize{18}{21}\selectfont\bfseries\insertframetitle\par}%
-  \ifx\insertframesubtitle\empty\else\vspace{1.3mm}{\mdseries\color{inkmuted}\fontsize{10.5}{13}\selectfont\insertframesubtitle\par}\fi}
+\setbeamertemplate{frametitle}{\vspace*{3.5mm}{\fontsize{16.5}{19}\selectfont\bfseries\insertframetitle\par}%
+  \ifx\insertframesubtitle\empty\else\vspace{1mm}{\mdseries\color{inkmuted}\fontsize{10}{12.5}\selectfont\insertframesubtitle\par}\fi}
 \setbeamersize{text margin left=10mm,text margin right=10mm}
 \setbeamertemplate{itemize items}{\raisebox{0.3ex}{\color{inksubtle}\rule{1.2mm}{1.2mm}}}
 \setlength{\leftmargini}{4.5mm}
@@ -66,16 +66,17 @@
 \newcommand{\shot}[3]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{linestrong}{white}{\includegraphics[trim=#1,clip,width=#2]{../screenshots/#3}}}}
 \newcommand{\src}[1]{{\color{inksubtle}\fontsize{6.8}{8.4}\selectfont #1\par}}
 % big figure + label, for number lines
-\newcommand{\bignum}[2]{{\fontsize{20}{22}\selectfont\bfseries #1}\par\vspace{0.3mm}{\footnotesize\color{inkmuted}#2\par}}
+\newcommand{\bignum}[2]{{\fontsize{17}{19}\selectfont\bfseries #1}\par\vspace{0.5mm}{\footnotesize\color{inkmuted}#2\par}}
 % module tile: name, size, trim, file, caption
 \newcommand{\modcell}[5]{%
-  {\small\bfseries #1}\hfill{\scriptsize\muted{#2}}\par\vspace{0.8mm}
-  \shot{#3}{\linewidth}{#4}\par\vspace{0.8mm}
-  {\scriptsize #5}\par}
+  {\small\bfseries #1}\hfill #5\par\vspace{0.8mm}
+  \shot{#3}{\linewidth}{#4}\par\vspace{0.6mm}
+  {\scriptsize\muted{#2}}\par}
 \newcommand{\rl}{\arrayrulecolor{linec}\hline}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
-\renewcommand{\arraystretch}{1.3}
+\renewcommand{\arraystretch}{1.25}
 \setlength{\tabcolsep}{4pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
 
 % The PeopleOS mark: three people on a ring (frontend/public/brand/peopleos-mark.svg, as in the report)
 \newcommand{\pmark}[5]{%
@@ -160,21 +161,21 @@ Reliability & Four approvers decide one step at once & One 200, three 409; leave
                         8.55/28 Nov/{Modules 1--3 built}}{
     \fill[inkmuted] (\x,0) circle (1.6pt);
     \node[anchor=south west,font=\fontsize{10}{12}\selectfont\bfseries,inner sep=0pt] at (\x,0.2) {\d};
-    \node[anchor=north west,font=\fontsize{8.8}{10.6}\selectfont,text=inkmuted,align=left,text width=2.6cm,inner sep=0pt] at (\x,-0.22) {\t};
+    \node[anchor=north west,font=\fontsize{8.8}{10.6}\selectfont,text=inkmuted,align=left,text width=2.7cm,inner sep=0pt] at (\x,-0.22) {\t};
   }
   \fill[accentc] (11.4,0) circle (2.2pt);
   \node[anchor=south west,font=\fontsize{10}{12}\selectfont\bfseries,text=accentc,inner sep=0pt] at (11.4,0.2) {1 Dec};
   \node[anchor=north west,font=\fontsize{8.8}{10.6}\selectfont\bfseries,align=left,text width=2.6cm,inner sep=0pt] at (11.4,-0.22) {Updated handout: ``Implement the whole HRM.''};
 \end{tikzpicture}
 
-\vspace{9mm}
-\begin{columns}[T]
-\begin{column}{0.24\linewidth}\bignum{201 of 201}{functional requirements Implemented}\end{column}
-\begin{column}{0.24\linewidth}\bignum{19 of 19}{module sub-features in code}\end{column}
-\begin{column}{0.24\linewidth}\bignum{109}{database tables}\end{column}
-\begin{column}{0.24\linewidth}\bignum{308}{REST operations}\end{column}
+\vspace{8mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.25\textwidth}\bignum{201 of 201}{functional requirements\\Implemented}\end{column}
+\begin{column}{0.25\textwidth}\bignum{19 of 19}{module sub-features\\in code}\end{column}
+\begin{column}{0.25\textwidth}\bignum{109}{database tables}\end{column}
+\begin{column}{0.25\textwidth}\bignum{308}{REST operations}\end{column}
 \end{columns}
-\vspace{5mm}
+\vspace{4mm}
 \src{Counted in the repository on 11 Dec 2026. Also: 52 permissions in the role matrix, 12 decision records, 28 migrations. Every requirement row has acceptance criteria, test IDs and stated limits.}
 \note{Mert (0:35). Kapsamı kronolojiyle anlat: ilk metin "Marketing Automation" dedi, böyle bir modül yok; Modül 4 diye okuduk ve kayda geçirdik (RC-001). 27 Kasım: hoca dördünü de istedi. 28 Kasım: Modül 1-3, her PDF maddesi için bir dilim. 1 Aralık tarihli güncel metin: "Implement the whole HRM." Kısmi ve yapılmamış satırları saklamıyoruz; rakamlar 11 Aralık durumudur: 201 fonksiyonel gereksinim satırının hepsi Implemented; sınırları gereksinim satırlarında yazılı.}
 \end{frame}
@@ -182,20 +183,20 @@ Reliability & Four approvers decide one step at once & One 200, three 409; leave
 % ================================================================ 4 Architectural style  (Mert, 0:35)
 \begin{frame}{Why a modular monolith}
 \framesubtitle{One deployable unit, hard module boundaries, a worker process.}
-\vspace{4mm}
-\footnotesize\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{@{}>{\bfseries}P{0.16\linewidth}P{0.17\linewidth}>{\columncolor{accentsoft}}P{0.25\linewidth}P{0.18\linewidth}P{0.15\linewidth}@{}}
- & \muted{Layered monolith} & \textbf{Modular monolith (chosen)} & \muted{Microservices} & \muted{SOA with a bus}\\ \rl
-Team of 4, one term & Good & Good & Poor & Poor\\ \rl
+\vspace{2mm}
+\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\bfseries}P{0.15\linewidth}P{0.16\linewidth}>{\columncolor{accentsoft}}P{0.28\linewidth}P{0.18\linewidth}P{0.15\linewidth}@{}}
+ & \muted{Layered monolith} & \textbf{Modular monolith, chosen} & \muted{Microservices} & \muted{SOA with a bus}\\ \rl
+Team of 4 & Good & Good & Poor & Poor\\ \rl
 Deployment & Low effort & One image, two process types & Many pipelines & High\\ \rl
 Security & Rules leak & One place; module owns its policy & Auth in every service & Bus is a central risk\\ \rl
 Reliability & Long jobs block & Outbox for background work & Network failures, sagas & Single point of failure\\ \rl
 Modifiability & Weak & Strong; tests enforce boundaries & Strong, costly contracts & Medium\\ \rl
 \end{tabular}
 
-\vspace{5mm}
-{\small\textbf{Why not microservices?} \muted{One small team, low HR traffic, approvals would need distributed transactions. A module can still move out later.}}\par
-\vspace{2mm}\src{Report Table 6. ADR-001 modular monolith with a worker; ADR-002 Python, FastAPI, PostgreSQL; ADR-003 boundaries enforced by tests.}
+\vspace{3mm}
+{\small\textbf{Why not microservices?} \muted{Small team, low HR traffic; approvals would need distributed transactions.}}\par
+\vspace{1.5mm}\src{Report Table 6. ADR-001 modular monolith with a worker; ADR-002 Python, FastAPI, PostgreSQL; ADR-003 boundaries enforced by tests.}
 \note{Mert (0:35). Dört stili sürücülere göre karşılaştırdık; seçilen sütun vurgulu. Mikroservisi neden reddettik: kazancı ekip başına ölçekleme, bizde küçük; maliyet (ağ hatası, dağıtık işlem) sürücülerimize ters. Bir modül gerekirse sonra ayrılabilir. Sözü Ferit'e ver: "Bu kararın üç görünümünü Ferit gösterecek."}
 \end{frame}
 
@@ -207,36 +208,36 @@ Modifiability & Weak & Strong; tests enforce boundaries & Strong, costly contrac
 \begin{column}{0.60\linewidth}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-  \node[mod,minimum width=30mm] (m3) at (3.7,0) {\textbf{3 People analytics}\\\muted{pa\_}};
-  \node[mod,minimum width=30mm] (m4) at (1.2,-1.85) {\textbf{4 HR experience}\\\muted{xp\_}};
-  \node[mod,minimum width=30mm] (m1) at (6.2,-1.85) {\textbf{1 Core HR}\\\muted{hr\_}};
-  \node[mod,minimum width=30mm] (m2) at (3.7,-3.7) {\textbf{2 Talent}\\\muted{ta\_}};
+  \node[mod,minimum width=30mm] (m3) at (3.9,0) {\textbf{3 People analytics}\\\muted{pa\_}};
+  \node[mod,minimum width=30mm] (m4) at (1.3,-1.6) {\textbf{4 HR experience}\\\muted{xp\_}};
+  \node[mod,minimum width=30mm] (m1) at (6.5,-1.6) {\textbf{1 Core HR}\\\muted{hr\_}};
+  \node[mod,minimum width=30mm] (m2) at (3.9,-3.2) {\textbf{2 Talent}\\\muted{ta\_}};
   \draw[marr] (m3) -- node[lbl,above left]{RoleMatcher} (m4);
   \draw[marr] (m3) -- node[lbl,above right]{Absence, payroll} (m1);
-  \draw[marr] (m3) -- node[lbl,right,pos=0.3]{skills, reviews} (m2);
-  \draw[marr] (m4) -- node[lbl,below,pos=0.2]{LeaveLedger} (m1);
+  \draw[marr] (m3) -- node[lbl,fill=paper,pos=0.18]{skills, reviews} (m2);
+  \draw[marr] (m4) -- node[lbl,above,pos=0.8]{LeaveLedger} (m1);
   \draw[marr] (m4) -- node[lbl,below left]{SkillsDirectory} (m2);
   \draw[marr] (m2) -- node[lbl,below right]{CoreHRDirectory} (m1);
-  \node[box,fill=sunken,minimum width=84mm] (pf) at (3.7,-5.15) {Shared platform (identity, audit, notifications) and kernel};
+  \node[box,fill=sunken,minimum width=84mm] (pf) at (3.9,-4.45) {Shared platform (identity, audit, notifications) and kernel};
   \draw[arr,draw=linestrong] (m2) -- (pf);
 \end{tikzpicture}
 \end{column}
 \begin{column}{0.36\linewidth}
 \head{Five rules, each a test}
 \footnotesize
-\renewcommand{\arraystretch}{1.35}
+\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}p{3mm}P{0.86\linewidth}@{}}
-1 & Modules meet only through \texttt{ports.py}\\
-2 & Platform never uses a business module\\
+1 & Modules meet only via \texttt{ports.py}\\
+2 & Platform never uses a module\\
 3 & Kernel uses nothing above it\\
 4 & No package cycles\\
 5 & ORM models stay in their package\\
 \end{tabular}\par
-\vspace{3mm}
+\vspace{2.5mm}
 \head{Same layers in every module}
 \footnotesize\texttt{api} $\rightarrow$ \texttt{service} $\rightarrow$ domain $\leftarrow$ adapters\\
-\muted{Domain imports no FastAPI, SQLAlchemy, Pydantic.}\par
-\vspace{3mm}
+\muted{Domain: no FastAPI, SQLAlchemy, Pydantic.}\par
+\vspace{2.5mm}
 \src{25 ports (11 Dec 2026). Ports added after 28 Nov are not drawn, for example JobMoves, LeaveRequests, BenefitsDirectory.}
 \end{column}
 \end{columns}
@@ -246,15 +247,15 @@ Modifiability & Weak & Strong; tests enforce boundaries & Strong, costly contrac
 % ================================================================ 6 C&C view  (Ferit, 0:40)
 \begin{frame}{Component and connector view}
 \framesubtitle{Two processes of one image share one database. The outbox table is the only queue.}
-\vspace{7mm}
+\vspace{6mm}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-  \node[box,fill=accentsoft,draw=accentc!50,text width=16mm] (br) at (0,0) {Browser\\React SPA};
-  \node[box,text width=21mm] (px) at (3.3,0) {Proxy\\nginx or Vite};
-  \node[mod,text width=34mm] (api) at (7.6,0) {\textbf{API process}\\FastAPI, Modules 1--4};
-  \node[ext,text width=21mm] (llm) at (12.4,0) {Language model\\optional, off};
-  \node[db,text width=34mm] (pg) at (7.6,-3.1) {\textbf{PostgreSQL 16}\\109 tables, prefix per module};
-  \node[mod,text width=30mm] (wk) at (2.0,-3.1) {\textbf{Worker process}\\outbox relay, 5 jobs};
+  \node[box,fill=accentsoft,draw=accentc!50,text width=15mm] (br) at (-0.35,0) {Browser\\React SPA};
+  \node[box,text width=18mm] (px) at (3.35,0) {Proxy\\nginx or Vite};
+  \node[mod,text width=31mm] (api) at (7.55,0) {\textbf{API process}\\FastAPI, Modules 1--4};
+  \node[ext,text width=23mm] (llm) at (12.1,0) {Language model\\optional, off};
+  \node[db,text width=42mm] (pg) at (7.55,-2.7) {\textbf{PostgreSQL 16}\\109 tables, prefix per module};
+  \node[mod,text width=30mm] (wk) at (1.6,-2.7) {\textbf{Worker process}\\outbox relay, 5 jobs};
   \draw[arr] (br) -- node[lbl,above]{HTTP, JSON} node[lbl,below]{cookie, CSRF} (px);
   \draw[arr] (px) -- node[lbl,above]{/api} (api);
   \draw[arr] (api) -- node[lbl,right,align=left]{one transaction per request:\\state + outbox row together} (pg);
@@ -262,7 +263,7 @@ Modifiability & Weak & Strong; tests enforce boundaries & Strong, costly contrac
   \draw[arr,dashed] (api) -- node[lbl,above]{8 s} node[lbl,below]{fallback} (llm);
 \end{tikzpicture}
 
-\vspace{8mm}
+\vspace{6mm}
 \raggedright\footnotesize
 \textbf{Styles}\quad\muted{Client--Server, Shared Data, Communicating Processes}\par\vspace{1.2mm}
 \textbf{Designed, not built}\quad\muted{Event bus (Publish--Subscribe), Redis, object storage, integration gateway}\par
@@ -273,17 +274,17 @@ Modifiability & Weak & Strong; tests enforce boundaries & Strong, costly contrac
 % ================================================================ 7 Allocation view  (Ferit, 0:40)
 \begin{frame}{Allocation view: where it runs, who owns what}
 \framesubtitle{Deployment on one host; work assignment follows the architectural units.}
-\vspace{3mm}
+\vspace{1.5mm}
 \begin{columns}[T]
 \begin{column}{0.54\linewidth}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
   \node[box,minimum width=15mm] (b) at (0,0) {Browser};
-  \node[box,minimum width=21mm] (web) at (2.6,0) {web\\nginx :8080};
-  \node[mod,minimum width=21mm] (api) at (5.5,0) {backend\\Uvicorn ×2};
-  \node[mod,minimum width=21mm] (wk) at (2.6,-2.1) {worker\\relay, jobs};
-  \node[box,minimum width=21mm] (mig) at (5.5,-2.1) {migrate, seed\\one-shot};
-  \node[db,minimum width=21mm] (db) at (4.05,-3.9) {db\\postgres:16};
+  \node[box,minimum width=21mm] (web) at (2.7,0) {web\\nginx :8080};
+  \node[mod,minimum width=21mm] (api) at (5.6,0) {backend\\Uvicorn ×2};
+  \node[mod,minimum width=21mm] (wk) at (2.7,-1.6) {worker\\relay, jobs};
+  \node[box,minimum width=21mm] (mig) at (5.6,-1.6) {migrate, seed\\one-shot};
+  \node[db,minimum width=21mm] (db) at (4.15,-2.95) {db\\postgres:16};
   \draw[arr] (b) -- node[lbl,above]{:8080} (web);
   \draw[arr] (web) -- (api);
   \draw[arr] (api.east) to[out=-60,in=0] (db.east);
@@ -294,12 +295,12 @@ Modifiability & Weak & Strong; tests enforce boundaries & Strong, costly contrac
   \end{scope}
 \end{tikzpicture}\par
 \vspace{2mm}
-\raggedright\pwarn{Written, not run}\ \footnotesize\muted{Compose never ran on our machines. The demo uses the local path.}
+\raggedright\pwarn{Written, not run}\ \scriptsize\muted{Compose never ran on our machines; the demo runs locally.}
 \end{column}
 \begin{column}{0.42\linewidth}
 \head{Work assignment}
-\scriptsize\muted{12 units, drawn with a fixed seed: each member owns three, reviews three. A plan, not a record of who wrote what.}\par\vspace{2mm}
-\renewcommand{\arraystretch}{1.4}
+\scriptsize\muted{12 units, drawn with a fixed seed: each member owns three, reviews three. A plan, not a record of who wrote what.}\par\vspace{1.5mm}
+\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}>{\bfseries}P{0.22\linewidth}P{0.74\linewidth}@{}}
 Ferit & Kernel, deployment, CI; M1 records, org; M3 dashboard, forecasts\\ \rl
 Deniz & Identity, audit, security tests; M1 time, payroll, self-service; M3 attrition, skills\\ \rl
@@ -315,24 +316,24 @@ Mert & Architecture docs, report, benchmark; M2 performance, learning, careers; 
 % ================================================================ 8 Patterns  (Burakhan, 0:35)
 \begin{frame}{Patterns that keep HR data correct}
 \framesubtitle{Each pattern answers a failure we expected; a test shows it holds.}
-\vspace{3mm}
+\vspace{2.5mm}
 \begin{columns}[T]
-\begin{column}{0.50\linewidth}
-\footnotesize\renewcommand{\arraystretch}{1.42}
-\begin{tabular}{@{}>{\bfseries}P{0.36\linewidth}P{0.60\linewidth}@{}}
+\begin{column}{0.54\linewidth}
+\footnotesize\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\bfseries}P{0.37\linewidth}P{0.60\linewidth}@{}}
 \mdseries\muted{Pattern} & \muted{Evidence}\\ \rl
 Transactional outbox & Event row commits with the change\\ \rl
-State machine as data & All 112 state, action, guard combinations tested\\ \rl
-Pessimistic row lock & 4 parallel approvers: one 200, three 409\\ \rl
+State machine as data & All 112 combinations tested\\ \rl
+Pessimistic row lock & 4 approvers: one 200, three 409\\ \rl
 Idempotency key & A retry returns the first request\\ \rl
-Four eyes & A pay run's calculator cannot approve it\\ \rl
+Four eyes & The calculator of a pay run cannot approve it\\ \rl
 Ports and adapters & 25 ports, wired in app/container.py\\ \rl
 \end{tabular}\par
 \vspace{2mm}\src{Report Table 7. Hash chain and small-group suppression: security slide.}
 \end{column}
-\begin{column}{0.46\linewidth}
-\shot{270bp 110bp 25bp 120bp}{\linewidth}{14-request-detail-history.png}\par
-\vspace{1.2mm}\src{14-request-detail-history.png: each step of the state machine, who and when.}
+\begin{column}{0.42\linewidth}
+\shot{284bp 165bp 740bp 430bp}{\linewidth}{14-request-detail-history.png}\par
+\vspace{1.2mm}\src{14-request-detail-history.png: every state change of a request, who and when.}
 \end{column}
 \end{columns}
 \note{Burakhan (0:35). Her desen beklediğimiz bir hatayı önler. Outbox: çökme bildirimi kaybetmez, geri alınan değişiklik için bildirim gitmez; (olay, alıcı) benzersiz. Satır kilidi: iki onaycı aynı izni iki kez yazamaz; dört paralel onaycı: bir 200, üç 409; PostgreSQL'de test. Idempotency anahtarı: aynı anahtar ilk talebi döner, başka gövde 422 alır. Dört göz: bordroyu hesaplayan onaylayamaz. Durum makinesi bir tablodur; 112 kombinasyonun hepsi testte. Ekran: talebin her adımı, kim ve ne zaman.}
@@ -344,18 +345,18 @@ Ports and adapters & 25 ports, wired in app/container.py\\ \rl
 \vspace{1.5mm}
 \begin{columns}[T]
 \begin{column}{0.48\linewidth}
-\modcell{1 Core HR}{26 tables \textperiodcentered\ 81 operations}{284bp 442bp 36bp 85bp}{33-leave-ledger.png}{\muted{File, org, time, leave ledger, payroll with four eyes.}\hfill\pwarn{Pay rates fictional}}
-\vspace{2mm}
-\modcell{3 Analytics}{8 tables \textperiodcentered\ 33 operations}{284bp 400bp 36bp 130bp}{61-attrition-models.png}{\muted{Indicators, forecasts, attrition with human review.}\hfill\pwarn{Synthetic data}}
+\modcell{1 Core HR}{File, time, leave, payroll \textperiodcentered\ 26 tables, 81 operations}{284bp 600bp 316bp 120bp}{28-employee-file-pay.png}{\pwarn{Pay rates fictional}}
+\vspace{2.5mm}
+\modcell{3 Analytics}{Indicators, forecasts, attrition \textperiodcentered\ 8 tables, 33 operations}{284bp 595bp 316bp 125bp}{61-attrition-models.png}{\pwarn{Synthetic data}}
 \end{column}
 \begin{column}{0.48\linewidth}
-\modcell{2 Talent}{49 tables \textperiodcentered\ 126 operations}{284bp 792bp 36bp 85bp}{67-recruiting-cv-panel.png}{\muted{Hiring with explained CV score, reviews, learning.}\hfill\pwarn{No OCR}}
-\vspace{2mm}
-\modcell{4 Experience}{19 tables \textperiodcentered\ 48 operations}{284bp 400bp 36bp 130bp}{16-new-request-form.png}{\muted{Copilot, approval workflows, surveys.}\hfill\pwarn{Copilot rule-based}}
+\modcell{2 Talent}{Hiring, reviews, learning \textperiodcentered\ 49 tables, 126 operations}{284bp 985bp 316bp 85bp}{67-recruiting-cv-panel.png}{\pwarn{No OCR}}
+\vspace{2.5mm}
+\modcell{4 Experience}{Copilot, workflows, surveys \textperiodcentered\ 19 tables, 48 operations}{284bp 635bp 316bp 85bp}{15-approvals-inbox.png}{\pwarn{Copilot rule-based}}
 \end{column}
 \end{columns}
-\vspace{1mm}
-\src{33-leave-ledger.png, 67-recruiting-cv-panel.png, 61-attrition-models.png, 16-new-request-form.png. They meet only at ports: a sick leave approved in Module 4 books the Module 1 ledger.}
+\vspace{1.5mm}
+\src{28-employee-file-pay.png, 67-recruiting-cv-panel.png, 61-attrition-models.png, 15-approvals-inbox.png.}
 \note{Burakhan (0:55). Her modülü bir cümleyle anlat: ne yapıyor, ne kadar büyük, sınırı ne. Modül 1: çalışan dosyası, organizasyon ve pozisyonlar, zaman ve izin defteri, dört gözlü bordro, self servis. Modül 2: açıklanabilir CV skoruyla işe alım, işe giriş ve çıkış, değerlendirme ve 360, eğitim, kariyer. Modül 3: çıktı/FTE dahil göstergeler, tahminler, insan incelemeli ayrılma modeli, beceriler, senaryolar. Modül 4: kaynaklı Copilot, onay iş akışları, rol eşleştirme, anonim anketler. Platform ayrıca 7 tablo ve 20 işlem (11 Aralık sayımı). Abartma: bordro oranları kurgusal, CV metin ya da metin tabanlı PDF (OCR yok), ayrılma modeli sentetik veriyle eğitiliyor, Copilot kural tabanlı. Output per FTE İK'nın elle girdiği çıktıya dayanır; seed değerleri kurgusal. Modüllerin birlikte çalıştığı örnek: Modül 4'te onaylanan hastalık izni Modül 1 defterine yazılır ve Modül 3'ün devamsızlık göstergesini değiştirir; bunu çapraz modül akış testleri doğruluyor. Slaytta olmayan, istenirse tek nefeste: 10-11 Aralık'ta eklenenler: Team Time onaylı izin API'si; geç fazla mesai bordroya; PDF belgeler ve CV dosyaları; erişim adaptörü ve görev dosyaları; çıktı/FTE; yeni çalışan aktivasyon bağlantıları; Copilot yan haklar ve Türkçe; yalnız kabuğu önbelleğe alan kurulabilir uygulama; axe taraması.}
 \end{frame}
 
@@ -370,7 +371,7 @@ Ports and adapters & 25 ports, wired in app/container.py\\ \rl
 \end{column}
 \begin{column}{0.38\linewidth}
 \centering
-\begin{tikzpicture}[node distance=2.2mm,every node/.style={box,text width=46mm,font=\fontsize{8.8}{10.6}\selectfont,minimum height=7mm}]
+\begin{tikzpicture}[node distance=2mm,every node/.style={box,text width=48mm,font=\fontsize{8.8}{10.6}\selectfont,minimum height=6.5mm}]
   \node (a) {Rules classify the question};
   \node[below=of a,fill=dangersoft,draw=dangerc!45] (b) {Scope check refuses another person's pay or leave};
   \node[below=of b] (c) {Reads only the signed-in person; id from the session};
@@ -388,47 +389,46 @@ Ports and adapters & 25 ports, wired in app/container.py\\ \rl
 % ================================================================ 11 Security and privacy  (Deniz, 0:35)
 \begin{frame}{Security and privacy are enforced on the server}
 \framesubtitle{Hiding a button is never the control.}
+\vspace{1.5mm}
+{\footnotesize\textbf{Two checks on every request:} \muted{the role's permission (52 in the matrix) and the owning module's policy.}}\par
 \vspace{2.5mm}
 \begin{columns}[T]
 \begin{column}{0.48\linewidth}
 \head{Tamper-evident audit log}
-\footnotesize\muted{Each entry holds the hash of the previous one. Denials are audited before the 403 leaves.}\par\vspace{1.5mm}
-\shot{284bp 250bp 36bp 85bp}{\linewidth}{08-audit-log.png}\par
-\vspace{1.2mm}\src{08-audit-log.png: an auditor verifies the chain; access denials listed.}
+\footnotesize\muted{Each entry holds the hash of the previous one. Denials are audited before the 403.}\par\vspace{1.5mm}
+\shot{284bp 340bp 380bp 180bp}{\linewidth}{08-audit-log.png}\par
+\vspace{1mm}\src{08-audit-log.png: the auditor verifies the chain.}
 \end{column}
 \begin{column}{0.48\linewidth}
 \head{Groups under 5 stay hidden}
-\footnotesize\muted{A partner cell or the total hides too, so nobody can subtract their way to a person.}\par\vspace{1.5mm}
-\shot{284bp 70bp 36bp 270bp}{\linewidth}{63-manager-indicators.png}\par
-\vspace{1.2mm}\src{63-manager-indicators.png: a manager's view; small groups show no value.}
+\footnotesize\muted{A partner cell or the total hides too: no subtracting to a person.}\par\vspace{1.5mm}
+\shot{284bp 105bp 350bp 455bp}{\linewidth}{63-manager-indicators.png}\par
+\vspace{1mm}\src{63-manager-indicators.png: a manager's view.}
 \end{column}
 \end{columns}
-\vspace{1.5mm}
-{\footnotesize\textbf{Two checks on every request:} \muted{role permission (52 in the matrix) and the owning module's policy.}}\par
-\src{Joiners: one-time link (72 h). Service worker: app shell only, never API data.}
-\note{Hüseyin Deniz (0:35). İki katmanlı yetki: rol izni ve kaynağın sahibi modülün politikası; reddetme denetim olayı yazar ve 403'ten önce commit edilir. Denetim zinciri: her kayıt bir öncekinin özetini taşır; arayüzde doğrulama düğmesi var ("Chain intact"). k=5: 5 kişiden küçük grup gösterilmez; çıkarma saldırısına karşı bir eş hücre ya da toplam da gizlenir. Giriş Project \#1'den uyarlandı.}
+\note{Hüseyin Deniz (0:35). İki katmanlı yetki: rol izni ve kaynağın sahibi modülün politikası; reddetme denetim olayı yazar ve 403'ten önce commit edilir. Denetim zinciri: her kayıt bir öncekinin özetini taşır; arayüzde doğrulama düğmesi var ("Chain intact"). k=5: 5 kişiden küçük grup gösterilmez; çıkarma saldırısına karşı bir eş hücre ya da toplam da gizlenir. Giriş Project \#1'den uyarlandı. Yeni çalışan: tek kullanımlık bağlantı (72 saat). Service worker yalnız uygulama kabuğunu önbelleğe alır, API verisini asla.}
 \end{frame}
 
 % ================================================================ 12 Tests and traceability  (Deniz, 0:35)
 \begin{frame}{Tests trace back to requirements}
 \framesubtitle{Test names carry requirement IDs. Latest runs, 11 Dec 2026.}
-\vspace{5mm}
-\begin{columns}[T]
-\begin{column}{0.27\linewidth}
-\bignum{2,472 / 2,491}{backend passed, SQLite\\19 skipped, 0 failed}
-\vspace{5mm}
-\bignum{282 / 283}{PostgreSQL 16.15 subset\\1 skipped (SQLite-only), 0 failed}
+\vspace{4mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.29\textwidth}
+\bignum{2,472 of 2,491}{backend tests passed, SQLite\\19 skipped, 0 failed}
+\vspace{4mm}
+\bignum{282 of 283}{PostgreSQL 16.15 subset\\1 skipped (SQLite-only), 0 failed}
 \end{column}
-\begin{column}{0.27\linewidth}
+\begin{column}{0.27\textwidth}
 \bignum{758}{Vitest tests passed\\in 60 files}
-\vspace{5mm}
-\bignum{104 / 110}{Playwright end to end\\6 skipped, 0 failed; axe: 0 violations}
+\vspace{4mm}
+\bignum{104 of 110}{Playwright end to end\\6 skipped, 0 failed\\axe: 0 violations}
 \end{column}
-\begin{column}{0.40\linewidth}
+\begin{column}{0.40\textwidth}
 \head{Does a test measure anything?}
 \footnotesize\muted{We broke rules on purpose and watched tests fail.}\par\vspace{1.5mm}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{@{}P{0.60\linewidth}>{\bfseries}P{0.34\linewidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}P{0.58\linewidth}>{\bfseries}P{0.38\linewidth}@{}}
 Four eyes switched off & 2 tests failed\\ \rl
 Small-group suppression off & 11 tests failed\\ \rl
 Attrition AUC floor 0.60 $\to$ 0 & 3 tests failed\\ \rl
@@ -437,7 +437,7 @@ Row lock removed & four 200s, caught\\ \rl
 \vspace{1.5mm}\src{Eight deliberate breaks (24 and 28 Nov), every one caught.}
 \end{column}
 \end{columns}
-\vspace{5mm}
+\vspace{2.5mm}
 \src{Full PostgreSQL run and line coverage (97.7\,\%): 28 Nov only, not renewed. CI last ran on 27 Nov, before Modules 1--3. 950 of 950 test names cited in the catalogue exist (audit of 9 Dec).}
 \note{Hüseyin Deniz (0:35). Rakamları tarihleriyle söyle: backend SQLite tam koşu 11 Aralık (c1e7c91), Vitest ve Playwright 11 Aralık; Playwright 18 dosyada 110 test; dev sunucusunda iki tam koşu temiz, service worker ve telefon spec'leri üretim derlemesinde geçti; ruff ve mypy temiz; kapsam 28 Kasım, yenilenmedi. PostgreSQL 16.15 alt kümesi 11 Aralık (main 833336c): 283 testten 282 geçti, 1 atlandı (yalnız SQLite, tasarım gereği), 0 başarısız; eş zamanlılık, satır kilidi, izin defteri ve yeni özelliklerin testleri; migrasyon gidiş-dönüşü yeni head'de temiz; seed --reset --history 3 kez temiz. Bulunan kusur: iki yeni test dosyası PostgreSQL'de oturumu açık bırakıp takılıyordu (SQLite'ta görünmez); test kodunda düzeltildi. Tam paket PostgreSQL koşusu ve kapsam hâlâ 28 Kasım; bunu açıkça söyle. Test adları gereksinim kimliğini taşır; katalogdaki 950 test adının hepsi gerçekten var. Yeşil test tek başına kanıt değildir: kodu bilerek bozduk, testler kırmızıya döndü. Dürüstlük: CI'nin son koşusu 27 Kasım, Modül 1-3'ü görmedi.}
 \end{frame}
@@ -449,8 +449,8 @@ Row lock removed & four 200s, caught\\ \rl
 \begin{columns}[T]
 \begin{column}{0.56\linewidth}
 \head{p95 target 300 ms \textperiodcentered\ PostgreSQL, 4 workers}
-\footnotesize\renewcommand{\arraystretch}{1.42}
-\begin{tabular}{@{}P{0.30\linewidth}P{0.44\linewidth}P{0.20\linewidth}@{}}
+\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}P{0.33\linewidth}P{0.43\linewidth}P{0.18\linewidth}@{}}
 \muted{Area, users} & \muted{Result} & \muted{Verdict}\\ \rl
 Platform 100; M4 50 & p95 5--44 ms, 0 failures & \pok{Met}\\ \rl
 Module 1; 100 & 9 of 11 endpoints under 300 ms; 0.27\,\% errors & \pwarn{Partly met}\\ \rl
@@ -482,7 +482,7 @@ Dashboard; 1 & p95 2,100 ms & \pbad{Not met}\\ \rl
 \begin{columns}[T]
 \begin{column}{0.50\linewidth}
 \small
-\begin{itemize}\setlength{\itemsep}{2.2mm}
+\begin{itemize}\setlength{\itemsep}{0.6mm}
 \item All data is fictional; pay rates are made up. \muted{Not a legal payroll engine.}
 \item Copilot is rule-based by default. \muted{Documents and CVs: text and text PDFs; no OCR.}
 \item Attrition model trained on synthetic data. \muted{Its AUC proves the pipeline, not accuracy.}
@@ -492,7 +492,7 @@ Dashboard; 1 & p95 2,100 ms & \pbad{Not met}\\ \rl
 \end{column}
 \begin{column}{0.46\linewidth}
 \vspace{1mm}
-\shot{270bp 520bp 25bp 95bp}{\linewidth}{62-attrition-person.png}\par
+\shot{284bp 520bp 536bp 95bp}{\linewidth}{62-attrition-person.png}\par
 \vspace{1.2mm}\src{62-attrition-person.png: the synthetic-data label and ``This is not a decision'' sit on every score.}
 \end{column}
 \end{columns}
@@ -544,46 +544,42 @@ Where data is fictional or synthetic, the screen says so.
 % 17: the as-built C&C detail, redrawn from docs/diagrams/rendered/cc-prototype.png so it is readable on a projector.
 \begin{frame}{Backup: component and connector view, as built}
 \framesubtitle{Inside the API and worker processes. Dashed: optional, off by default, not used in tests.}
-\vspace{3mm}
+\vspace{1.5mm}
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\fontsize{8.2}{9.8}\selectfont,minimum height=7mm}]
-  % client side
-  \node[box,fill=accentsoft,draw=accentc!50,text width=19mm] (br) at (0,0) {Browser\\React SPA};
-  \node[box,text width=19mm] (px) at (0,-1.9) {Vite proxy (dev)\\nginx (Compose)};
-  \draw[arr] (br) -- node[lbl,right]{HTTP, cookie, CSRF} (px);
-  % API process
-  \node[mod,text width=21mm] (mw) at (3.2,-1.9) {Request context middleware};
-  \node[mod,text width=21mm] (rt) at (6.1,-1.9) {Routers\\Modules 1--4, platform};
-  \node[box,text width=21mm] (sv) at (9.0,-1.9) {Services\\audit on every call};
-  \node[box,fill=accentsoft,draw=accentc!50,text width=24mm] (pa) at (12.2,-0.9) {Port adapters (25)\\container.py};
-  \node[box,text width=24mm] (ev) at (12.2,-2.9) {EventPublisher\\outbox row, same txn};
-  \node[box,fill=accentsoft,draw=accentc!50,text width=21mm] (llm) at (9.0,0.1) {LLMProvider\\deterministic default};
-  \node[box,fill=accentsoft,draw=accentc!50,text width=21mm] (acc) at (6.1,0.1) {AccessProvisioner\\recorded default};
-  \draw[arr] (px) -- (mw); \draw[arr] (mw) -- node[lbl,above]{call} (rt); \draw[arr] (rt) -- (sv);
-  \draw[arr] (sv) -- node[lbl,above,sloped]{ports} (pa); \draw[arr] (sv) -- node[lbl,below,sloped]{publish} (ev);
-  \draw[arr] (sv) -- node[lbl,right]{compose} (llm);
-  \draw[arr] (sv.north west) -- node[lbl,left,pos=0.6]{grant, revoke} (acc.south east);
+\begin{tikzpicture}[x=1cm,y=1.02cm,box/.append style={font=\fontsize{7.8}{9.2}\selectfont,minimum height=7mm,inner sep=2.5pt}]
+  % row A: request path
+  \node[box,fill=accentsoft,draw=accentc!50,text width=14mm] (br) at (0.82,0) {Browser\\React SPA};
+  \node[box,text width=17mm] (px) at (3.0,0) {Proxy\\Vite or nginx};
+  \node[mod,text width=16mm] (mw) at (5.3,0) {Request context};
+  \node[mod,text width=18mm] (rt) at (7.65,0) {Routers\\M1--M4, platform};
+  \node[box,text width=20mm] (sv) at (10.15,0) {Services\\call AuditService};
+  \node[box,fill=accentsoft,draw=accentc!50,text width=21mm] (pa) at (12.85,0) {Port adapters\\25, container.py};
+  \draw[arr] (br) -- (px); \draw[arr] (px) -- (mw); \draw[arr] (mw) -- (rt); \draw[arr] (rt) -- (sv); \draw[arr] (sv) -- (pa);
+  % row B: adapters behind the services
+  \node[ext,text width=19mm] (wh) at (2.6,-1.6) {Access target (webhook)};
+  \node[box,fill=accentsoft,draw=accentc!50,text width=21mm] (acc) at (7.2,-1.6) {AccessProvisioner\\recorded default};
+  \node[box,fill=accentsoft,draw=accentc!50,text width=21mm] (llm) at (10.15,-1.6) {LLMProvider\\deterministic default};
+  \node[box,text width=21mm] (ev) at (12.85,-1.6) {EventPublisher\\outbox row, same txn};
+  \draw[arr] (sv) -- (acc); \draw[arr] (sv) -- (llm); \draw[arr] (sv) -- (ev);
+  \draw[arr,dashed] (acc) -- node[lbl,above]{HMAC-signed} (wh);
   \begin{scope}[on background layer]
-    \node[zone,draw=inkmuted!60,fit=(mw)(rt)(sv)(pa)(ev)(llm)(acc),label={[lbl,anchor=south west]north west:API process: Uvicorn + FastAPI}] (apiz) {};
+    \node[zone,draw=inkmuted!55,fit=(mw)(rt)(sv)(pa)(acc)(llm)(ev),label={[lbl,anchor=south west,inner sep=1pt]north west:API process, Uvicorn + FastAPI}] (apiz) {};
   \end{scope}
-  % database and worker
-  \node[db,text width=36mm] (pg) at (9.0,-4.9) {\textbf{PostgreSQL 16}, 109 tables\\hr\_ 26 \textperiodcentered\ ta\_ 49 \textperiodcentered\ pa\_ 8 \textperiodcentered\ xp\_ 19 \textperiodcentered\ platform 7};
-  \node[mod,text width=27mm] (rel) at (1.4,-4.9) {OutboxRelay\\poll 1 s, SKIP LOCKED};
-  \node[mod,text width=27mm] (job) at (4.9,-4.9) {JobRunner\\5 scheduled jobs};
+  % row C: worker, database, optional model
+  \node[mod,text width=28mm] (rel) at (1.5,-3.45) {OutboxRelay\\poll 1 s, SKIP LOCKED};
+  \node[mod,text width=25mm] (job) at (4.75,-3.45) {JobRunner\\5 jobs, own txn each};
   \begin{scope}[on background layer]
-    \node[zone,draw=inkmuted!60,fit=(rel)(job),label={[lbl,anchor=south west]north west:Worker process}] {};
+    \node[zone,draw=inkmuted!55,fit=(rel)(job),label={[lbl,anchor=south west,inner sep=1pt]north west:Worker process}] {};
   \end{scope}
-  \draw[arr] (sv) -- node[lbl,right]{1 transaction per request} (pg);
+  \node[db,text width=44mm] (pg) at (8.6,-3.45) {\textbf{PostgreSQL 16}, 109 tables\\hr\_ 26 \textperiodcentered\ ta\_ 49 \textperiodcentered\ pa\_ 8 \textperiodcentered\ xp\_ 19 \textperiodcentered\ platform 7};
+  \node[ext,text width=21mm] (oai) at (12.85,-3.45) {OpenAI-compatible endpoint};
+  \draw[arr] (apiz.south -| pg.north) -- node[lbl,left,pos=0.6]{1 transaction per request} (pg.north);
   \draw[arr] (job) -- (pg);
-  \draw[arr] (rel.south) |- ++(0,-0.55) -| ([xshift=-6mm]pg.south);
-  % external, optional
-  \node[ext,text width=22mm] (oai) at (12.2,1.45) {OpenAI-compatible endpoint};
-  \node[ext,text width=22mm] (wh) at (3.2,1.45) {Access target system (webhook)};
-  \draw[arr,dashed] (llm) -- node[lbl,above,sloped]{8 s, fallback} (oai);
-  \draw[arr,dashed] (acc) -- node[lbl,above,sloped]{HMAC-signed} (wh);
+  \draw[arr] (rel.south) -- ++(0,-0.55) -| ([xshift=-12mm]pg.south);
+  \draw[arr,dashed] (llm) -- node[lbl,below left,pos=0.55]{8 s, fallback} (oai);
 \end{tikzpicture}\par
-\vspace{1mm}\raggedright
-\src{Redrawn for reading from docs/diagrams/rendered/cc-prototype.png (open the PNG or SVG for every edge and label).}
+\vspace{2mm}\raggedright
+\src{Redrawn for reading from docs/diagrams/rendered/cc-prototype.png; open the PNG or SVG for every edge and label.}
 \end{frame}
 
 \begin{frame}{Backup: data model and data ownership}
@@ -615,8 +611,8 @@ Platform & identity\_, audit\_, ntf\_ & 7\\ \rl
 \end{columns}
 \end{frame}
 
-\begin{frame}{Backup: load test of the platform and Module 4 (run 4, 24 Nov 2026)}
-\framesubtitle{Latency in milliseconds; every request succeeded. Source: benchmarks/results/SUMMARY.md.}
+\begin{frame}{Backup: load test of the platform and Module 4}
+\framesubtitle{Run 4, 24 Nov 2026. Latency in ms; every request succeeded. Source: benchmarks/results/SUMMARY.md.}
 \vspace{2.5mm}
 \footnotesize\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}P{0.17\linewidth}P{0.42\linewidth}rrrr@{}}
