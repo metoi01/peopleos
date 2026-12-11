@@ -49,7 +49,7 @@
 
 % Page and text layout
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{1.3mm}
+\setlength{\parskip}{1.6mm}
 \linespread{1.0}
 \setlist{nosep,leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt}
 \setlength{\tabcolsep}{4pt}
@@ -100,15 +100,15 @@
 \newcommand{\rl}{\arrayrulecolor{linec}\hline}
 \newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep\relax}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep\relax}}
-\newcommand{\tablefont}{\fontsize{8.6}{10.3}\selectfont}
-\newcommand{\vendorfont}{\fontsize{7.7}{9.1}\selectfont}
+\newcommand{\tablefont}{\fontsize{9}{10.9}\selectfont}
+\newcommand{\vendorfont}{\fontsize{8.2}{9.7}\selectfont}
 \newcommand{\ph}[1]{\setlength{\fboxsep}{1pt}\fcolorbox{warningc}{warningsoft}{#1}}
 \newcommand{\shotframe}[1]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{linestrong}{white}{#1}}}
 \newcommand{\shotcell}[3]{\begin{minipage}[t]{#1\linewidth}\vspace{0pt}\shotframe{\includegraphics[trim=#2,clip,width=\dimexpr\linewidth-0.8pt\relax]{#3}}\end{minipage}}
 \newcommand{\lnum}[1]{{\color{inksubtle}\tiny\makebox[6mm][r]{#1}\hspace{1.5mm}}}
 \newcommand{\lgap}{{\color{inksubtle}\tiny\makebox[6mm][r]{}\hspace{1.5mm}...}}
 \newcommand{\layer}[2]{\fcolorbox{linestrong}{#1}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\raggedright #2}}}
-\newcommand{\dmbox}[2]{\fcolorbox{linestrong}{successsoft}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\raggedright\fontsize{7.3}{8.7}\selectfont\textbf{\sffamily #1}\par\smallskip #2}}}
+\newcommand{\dmbox}[2]{\fcolorbox{linestrong}{successsoft}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\raggedright\fontsize{8}{9.4}\selectfont\textbf{\sffamily #1}\par\smallskip #2}}}
 
 % The PeopleOS logo: three people on a ring (frontend/public/brand/peopleos-mark.svg)
 % Arguments: size of one unit in cm, ring color, person color, highlighted person color, outline color.
@@ -124,7 +124,7 @@
 % Code listings
 \lstdefinestyle{peopleos}{
   language=Python,
-  basicstyle=\ttfamily\fontsize{6.9}{8.2}\selectfont,
+  basicstyle=\ttfamily\fontsize{7.8}{9.2}\selectfont,
   keywordstyle={},
   commentstyle=\color{inkmuted},
   stringstyle=\color{inkc},

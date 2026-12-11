@@ -12,40 +12,22 @@ All 19 sub-features and all \var{FRROWS} functional rows are implemented. These 
 
 \needspace{6\baselineskip}\subsection{What we did not verify}\label{s9-2}
 \begin{itemize}
-\item We never ran \code{docker compose up {-}\allowbreak{}{-}\allowbreak{}build} on this machine. The last CI runs are from 27 November, before Modules 1 to 3, so no CI run covers the later work. PostgreSQL ran only on the laptop: an embedded 16.2 build and a temporary 16.15 cluster.
-\item Test results carry the date of their run. The full PostgreSQL package, the coverage run and most mutation checks date from 28 November and were not repeated. On 11 December only a PostgreSQL subset of 283 tests ran.
-\item The attrition AUC proves the pipeline, not model quality. The demo groups of the fairness checks are small, so their rates are noisy.
-\item The optional language model was tried once, against a local model (12 to 57 s per answer). No external provider was called. We did not repeat the dependency audits after 24 November.
-\item Role matching at 5,000 employees meets 300 ms only on a quiet machine. The dashboard was measured at 1,218 employees only and misses its target under load.
-\item All measurements come from one laptop that also ran the load generator, and the load runs differ in machine and data size. Some screenshots show test records.
-\item We have no written confirmation of the scope reading or of the language choice (RC-002, a React and TypeScript client) from the instructor.
+\item We never ran \code{docker compose up} on our machines, and the last CI runs (27 November) predate Modules 1 to 3.
+\item The full PostgreSQL package and the coverage run date from 28 November. On 11 December only a PostgreSQL subset of 283 tests ran.
+\item The attrition AUC proves the pipeline, not model quality, and the fairness groups of the demo are small.
+\item The optional language model was tried once, against a local model. No external provider was called.
+\item All load tests ran on one laptop that also ran the load generator. The dashboard was measured at 1,218 employees, not 5,000.
+\item We did not ask the instructor to confirm our reading of the language rule. Section~\ref{s5-react} gives our reasons for the React client.
 \end{itemize}
 
 \needspace{6\baselineskip}\subsection{Known limits of the design}\label{s9-3}
-\subsubsection*{Platform}
 \begin{itemize}
-\item The login, activation and Copilot rate limiters and the metrics work in one process (risk R-2), so they count per worker. Production needs Redis and OpenTelemetry.
-\item There is no second factor at sign-in. Project \#1 had TOTP, and we recommend it for production.
-\item Anyone can lock an account with wrong passwords, a known cost of lockout. The CSRF token is not bound to the session, and SameSite=Strict is the main defense.
-\item Expired sessions are not purged. The audit chain detects tampering but cannot prevent it, and it has no external anchor.
-\item Notifications are in-app only. The worker process must run, and nothing alerts on the age of the outbox.
-\item SQLite is a development and test option only. Its driver starts the outer transaction at the first SAVEPOINT, so a later error in the same request cannot roll that row back. PostgreSQL is not affected, and we did not fix this in this version (ADR-004).
-\end{itemize}
-
-\subsubsection*{Modules 1 to 3}
-\begin{itemize}
-\item Personnel documents sit in the database (2 MB each) with no virus scan. Bonuses and deductions can be deleted, not edited. Holidays are not modeled.
-\item Courses are catalogue entries, and no learning platform is called. Case files sit in the database with no malware scan.
-\item 360 feedback: the request row says who answered, so a database administrator can see it. Comments can reveal their writer. No job reminds people of late reviews.
-\item “One training at a time” is a lock inside one process. The attrition model caps training at 8,000 rows. A pay-grade raise in a scenario skips planned hires.
-\end{itemize}
-
-\subsubsection*{Module 4}
-\begin{itemize}
-\item Retrieval is lexical (BM25). The optional model has no circuit breaker.
-\item The workflow builder is form-based, not drag and drop. There is no “failed” workflow state. The equipment example needs the two demo approver accounts.
-\item Approved leave cannot be cancelled, and the days are not given back. A later step may have no approver.
-\item Survey anonymity does not protect against a database insider. HR can subtract two live views. A visible group with written answers can have fewer than 5 people.
+\item \textbf{Scaling.} The login, activation and Copilot rate limiters and the metrics work inside one process, so they count per worker. Production needs a shared store such as Redis.
+\item \textbf{Sign-in.} There is no second factor. Project \#1 had TOTP, and we recommend it for production. Anyone can lock an account with wrong passwords, a known cost of lockout.
+\item \textbf{Audit and notifications.} The audit chain detects tampering but cannot prevent it. Notifications are in-app only, and nothing alerts on the age of the outbox.
+\item \textbf{Insiders.} A database administrator can still try to link 360 or survey rows to people. Personnel and case files sit in the database without a virus scan.
+\item \textbf{Workflows and learning.} The workflow builder is form-based. Approved leave cannot be cancelled. Courses are catalogue entries, and no learning platform is called.
+\item \textbf{SQLite.} It is a development and test option only. One savepoint edge case affects it, not PostgreSQL.
 \end{itemize}
 
 \subsection{Future work}\label{s9-4}

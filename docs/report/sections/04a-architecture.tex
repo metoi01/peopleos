@@ -53,7 +53,7 @@ The repository holds \var{ADRS}{} architecture decision records (ADR). Each one 
 \end{minipage}
 
 \needspace{6\baselineskip}\subsection{Architectural patterns}\label{s4-2}
-We use the lecture terms like this. An architectural style gives the element and relation types of a view, such as Layered or Client-Server. An architectural pattern is a reusable answer to a design problem that repeats, such as Ports and Adapters. A design pattern works at code level, such as Strategy. \autoref{t-pat} lists the patterns we use and where to find each one in the code. The last row is a pattern that we only designed.
+We use the lecture terms like this. An architectural style gives the element and relation types of a view, such as Layered or Client-Server. An architectural pattern is a reusable answer to a design problem that repeats, such as Ports and Adapters. A design pattern works at code level, such as Strategy. \autoref{t-pat} lists the patterns we use and where to find each one in the code. The last row is a pattern that we only designed. Other tactics, such as idempotency keys, row locks, the hash-chained audit log and the append-only leave ledger, appear in section~\ref{s5}.
 
 \begin{table}[!htbp]
 \centering\tablefont
@@ -78,21 +78,11 @@ State Machine & Allow only valid workflow moves & \code{workflows/\allowbreak{}s
 \arrayrulecolor{linec}\hline
 Strategy & Interchangeable model providers & \code{providers/\allowbreak{}deterministic.\allowbreak{}py}, \code{openai\_\allowbreak{}compatible.\allowbreak{}py} \\
 \arrayrulecolor{linec}\hline
-Idempotency key & Safe retry of a request submission & \code{Idempotency{-}\allowbreak{}Key} header, unique (requester, key) \\
-\arrayrulecolor{linec}\hline
-Pessimistic row lock & One decision per approval step & \code{workflows/\allowbreak{}repository.\allowbreak{}py} \\
-\arrayrulecolor{linec}\hline
-Hash chain & Detect edits of the audit log & \code{audit/\allowbreak{}domain.\allowbreak{}py}, \code{audit/\allowbreak{}service.\allowbreak{}py} \\
-\arrayrulecolor{linec}\hline
 Four eyes & The person who prepares a money, hiring or people decision cannot approve it & \code{payroll/\allowbreak{}domain.\allowbreak{}py: approval\_\allowbreak{}block}, bank change, requisition, lifecycle case \\
-\arrayrulecolor{linec}\hline
-Append-only ledger & Every leave change leaves a line, and the lines add up to the balance & \code{hr\_\allowbreak{}leave\_\allowbreak{}entry}, \code{SqlLeaveLedger} \\
 \arrayrulecolor{linec}\hline
 Small-group suppression & Never show a value built from fewer than 5 people, and stop subtraction & \code{analytics/\allowbreak{}domain.\allowbreak{}py: suppress\_\allowbreak{}cells}, \code{engagement/\allowbreak{}aggregation.\allowbreak{}py} \\
 \arrayrulecolor{linec}\hline
 Rules and linear models with human review & Explainable advice that never acts alone & CV screening, role matching, attrition model (\code{attrition/\allowbreak{}ml.\allowbreak{}py}) \\
-\arrayrulecolor{linec}\hline
-Repository, policy object, dependency injection & Keep SQL out of use cases. Test resource rules alone. Swap clock and database in tests. & \code{identity/\allowbreak{}repository.\allowbreak{}py}, \code{core\_\allowbreak{}hr/\allowbreak{}policy.\allowbreak{}py}, \code{app/\allowbreak{}container.\allowbreak{}py} \\
 \arrayrulecolor{linec}\hline
 Communicating processes & Separate the API from background work & API and \code{app/\allowbreak{}worker.\allowbreak{}py} share the outbox table \\
 \arrayrulecolor{linec}\hline
@@ -247,7 +237,7 @@ Every module has the same layers, and a layer may use only the layers below it. 
 \subsubsection*{Data model}
 Each module owns tables with its own prefix. The platform has \var{TABLESPLAT} tables (\code{identity\_}, \code{audit\_}, \code{ntf\_}). Module 1 has \var{TABLESHR} (\code{hr\_}), Module 2 \var{TABLESTA} (\code{ta\_}), Module 3 \var{TABLESPA} (\code{pa\_}) and Module 4 \var{TABLESXP} (\code{xp\_}), \var{TABLES} in all. A foreign key may point only to a table of the same module. A reference to another module is a plain id, for example the employee id in a requisition. This costs us database-checked integrity across modules, so we check it in application code. In return, any module can move to its own database later.
 
-The schema grows through \var{REVISIONS} Alembic revisions with the single head \code{\var{HEAD}}. A test fails the build when there is more than one head. \autoref{f-erd1}, \autoref{f-erd23} and \autoref{f-erd4} show the tables of the four modules, drawn with Graphviz. In this report they show table names and foreign keys only. The diagrams with key columns are in \code{docs/\allowbreak{}diagrams/\allowbreak{}rendered}.
+The schema grows through \var{REVISIONS} Alembic revisions with the single head \code{\var{HEAD}}. A test fails the build when there is more than one head. \autoref{f-erd1} and \autoref{f-erd4} show the tables of Modules 1 and 4, drawn with Graphviz from the code. The repository holds the diagrams of all four modules with key columns.
 
 \begin{figure}[!htb]
 \centering
@@ -255,12 +245,6 @@ The schema grows through \var{REVISIONS} Alembic revisions with the single head 
 \caption{Data model of Module 1 (\var{TABLESHR} tables, prefix \code{hr\_\allowbreak{}}), grouped by sub-module. Solid edges are foreign keys. Dashed edges are ids stored by value.\newline \textit{Links to:} FR-HRIS-001, FR-ORG-001, FR-PAY-001, ADR-004.}\label{f-erd1}
 \end{figure}
 
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=0.84\linewidth]{../diagrams/rendered/report/erd-module2.pdf}\\[2mm]
-\includegraphics[width=0.56\linewidth]{../diagrams/rendered/report/erd-module3.pdf}
-\caption{Top: 22 key tables of Module 2 (\var{TABLESTA} tables, prefix \code{ta\_}) in its five sub-modules. All \var{TABLESTA} are in \code{erd-\allowbreak{}module2.\allowbreak{}svg}. Bottom: the \var{TABLESPA} tables of Module 3 (prefix \code{pa\_\allowbreak{}}). It stores only results and reads the other modules through ports.\newline \textit{Links to:} FR-ATS-001, FR-PERF-001, FR-ATTR-001, ADR-004, ADR-012.}\label{f-erd23}
-\end{figure}
 
 Two parts of the model protect privacy. A survey answer has a random UUID and a date but no user. A separate participation table records who has answered, with no key to the answer. A 360 feedback answer has no column for the respondent either. A database administrator can still try to match rows by their physical order or through the request rows. We accept this risk in the prototype. Workflow definitions are data, and a new version never changes a running request.
 
