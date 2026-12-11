@@ -2,7 +2,7 @@
 The assignment asks us to compare our product with examples from the market. We read this in two ways. First, we measured our own performance. Second, we compared features with commercial HR products, using only public vendor pages. Vendors publish no latency figures, so we compare no speed with any vendor.
 
 \needspace{6\baselineskip}\subsection{Measured performance of PeopleOS}\label{s8-1}
-We used Locust, a load-testing tool. Server, database and load generator ran on the same laptop, so the numbers are an upper bound for one machine. Each scenario ran for 60 seconds, and simulated users paused 0.5 to 1.5 seconds between requests.
+We used Locust, a load-testing tool. Server, database and load generator ran on the same laptop, so the numbers are an upper bound for one machine. Each scenario ran for 60 seconds, and simulated users paused 0.5 to 1.5 seconds between requests (sign-in users 0.5 to 1.0 seconds).
 \begin{itemize}
 \item \textbf{Run 4, 24 November: platform and Module 4} (\autoref{t-perf}). A MacBook (M2 Pro), PostgreSQL 16, 4 worker processes and 5,000 fictional employees.
 \item \textbf{Runs 6 and 7, 10 December: Modules 1 to 3} (\autoref{t-perf6}). A Windows laptop (Core Ultra 9), PostgreSQL 16, 4 worker processes and 1,218 fictional employees. Run 7 repeated Module 3 after a speed-up of the dashboard.
@@ -31,7 +31,7 @@ We used Locust, a load-testing tool. Server, database and load generator ran on 
 \end{table}
 \begin{table}[!htbp]
 \centering\tablefont
-\caption{Runs 6 and 7 (10 December 2026, PostgreSQL, 4 workers, 1,218 employees). Module 3 comes from run 7. Each cell gives the lowest and the highest p95 over the endpoints of the module, in milliseconds. Module 1 has 11 endpoints, Modules 2 and 3 have 9, and the one-user runs reached fewer. The slow ramp starts 5 users a second.}\label{t-perf6}
+\caption{Runs 6 and 7 (10 December 2026, PostgreSQL, 4 workers, 1,218 employees). Module 3 comes from run 7. Each cell gives the lowest and the highest p95 over the endpoints of the module, in milliseconds. The test covered 11 endpoints of Module 1 and 9 each of Modules 2 and 3. The slow ramp starts 5 users a second.}\label{t-perf6}
 \begin{tabular}{Y{0.17}R{0.10}R{0.11}R{0.13}R{0.13}R{0.14}Y{0.22}}
 \toprule
 \rowcolor{sunken} \textbf{Module} & \textbf{1 user} & \textbf{10 users} & \textbf{50 users} & \textbf{100 users} & \textbf{100, slow ramp} & \textbf{Failures at 100 users} \\
@@ -55,11 +55,11 @@ A profile showed that the dashboard spends its time in Python, not in SQL. A rew
 \toprule
 \rowcolor{sunken} \textbf{Target} & \textbf{Result} & \textbf{Verdict} \\
 \midrule
-QA-PERF-001: p95 under 300 ms for ordinary reads at 100 users & Platform: 5 to 13 ms. Module 4 at 50 users: 8 to 44 ms. & Met in this setup \\
+QA-PERF-001: p95 under 300 ms for ordinary reads at 100 users & Platform: 5 to 13 ms. Module 4 at 50 users: 8 to 44 ms over all its endpoints, of which \autoref{t-perf} shows three. & Met in this setup \\
 \rl
 QA-PERF-001 for Modules 1 to 3 & Module 1: 9 of 11 endpoints under 300 ms. Module 2: 760 to 1,400 ms. Module 3: 2,700 to 18,000 ms. & Partly met (Module 1); not met (Modules 2, 3) \\
 \rl
-Error rate under 1 \% & Run 4: no failures. Runs 6 and 7 at 100 users: at most 0.27 \%. & Met \\
+Error rate under 1 \% & Run 4: no failures. Runs 6 and 7 at 100 users: at most 0.27 \% per module. & Met \\
 \rl
 QA-PERF-003: Copilot latency measured apart & p95 of 17 ms with the deterministic provider. A real model was not measured. & Measured \\
 \rl
@@ -69,7 +69,7 @@ QA-PERF-004: role matching p95 under 300 ms at 5,000 employees & p95 238 to 1,23
 \rl
 QA-PERF-005 and 006: forecasts and scenarios under 1,500 ms, attrition training under 20 s & 215 to 551 ms; training 5.6 s (synthetic data, measured without HTTP). & Met in this setup \\
 \rl
-QA-PERF-008: dashboard p95 under 500 ms at 5,000 employees & Not measured at 5,000. At 1,218 employees, single warm calls had p95 578 ms on PostgreSQL. & Not shown; likely missed \\
+QA-PERF-008: dashboard p95 under 500 ms at 5,000 employees & Not measured at 5,000. At 1,218 employees, in-process warm calls had p95 578 ms on PostgreSQL; through HTTP with Locust p95 was 2,100 ms with one user. & Not shown; likely missed \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -172,7 +172,7 @@ The decomposition (\autoref{f-decomp}) shows how the system divides into units. 
 \node[draw=successc,fill=successsoft,rounded corners=3pt,minimum width=3.6cm,minimum height=0.6cm,align=center,font=\fontsize{7.8}{9.4}\selectfont] at (4.5,-8.66) {Implemented and tested};
 \node[draw=neutralc,fill=neutralsoft,rounded corners=3pt,minimum width=3.6cm,minimum height=0.6cm,align=center,font=\fontsize{7.8}{9.4}\selectfont] at (9.5,-8.66) {Designed, not built};
 \end{tikzpicture}
-\caption{Decomposition view. An edge means “is part of”. Every line below a column header names a unit of that module or of the shared platform.\newline \textit{Links to:} FR-PLAT-005, RC-001.}\label{f-decomp}
+\caption{Decomposition view. An edge means “is part of”. Every line below a column header names a unit of that module or of the shared platform.\newline \textit{Links to:} FR-PLAT-005.}\label{f-decomp}
 \end{figure}
 
 
@@ -180,7 +180,7 @@ The decomposition (\autoref{f-decomp}) shows how the system divides into units. 
 The kernel (\code{app/\allowbreak{}core}) holds configuration, database session, errors, logging, metrics and the rate limiter. Identity and access, audit, notifications and the module catalogue are platform services. For each part we decided whether to build or to buy it. Password hashing uses the scrypt function in the Python standard library, so we need no third-party crypto. We use the free Radix library for accessible UI controls. Charts and language models stay behind ports.
 
 \subsubsection*{Uses}
-The uses view shows which module needs a correct version of which other module. It gives the build order. Module 1 needs no other module, and Module 2 uses it. Module 4 uses 1 and 2, and Module 3 reads 1, 2 and 4. The view follows five rules, and a test checks each one.
+The uses view shows which module needs a correct version of which other module. It gives the build order. Module 1 needs no other module, and Module 2 uses it. Module 4 uses 1 and 2, and Module 3 reads 1, 2 and 4. A port belongs to the module that calls it, and another module implements it. A call can therefore run against an edge without an import cycle. For example, Module 4 carries out the leave requests of Module 1 behind the Module 1 port \code{LeaveRequests}. The view follows five rules, and a test checks each one.
 
 \begin{enumerate}
 \item Business modules use each other only through \code{ports}.

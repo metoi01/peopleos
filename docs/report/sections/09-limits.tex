@@ -2,7 +2,7 @@
 Here is what we did not build or check. All items are still open.
 
 \needspace{3\baselineskip}\subsection{Where the assignment features stop}\label{s9-1}
-All 19 sub-features and all \var{FRROWS} functional rows are implemented. These are the limits of each feature.
+All 19 sub-features and all \var{FRLEAF} functional requirements are implemented. These are the limits of each feature.
 \begin{itemize}
 \item \textbf{Module 1.} Payroll rates and brackets are fictional, and only unpaid absence cuts pay. Late overtime is carried at most 12 months back, and older weeks are settled by hand. The leave overlap check covers the Module 1 API only. There is no native mobile app, and the service worker keeps no data for offline use.
 \item \textbf{Module 2.} HR erases candidate data by hand, and no job does it on a schedule. CV files are .txt or text-based PDF, with no OCR and no .docx. Access goes to other systems only through the optional webhook, which no real system has received, and which cannot reach outside in Compose. HR hands the activation link over, because there is no mail server.
@@ -37,7 +37,7 @@ We would work in this order. First, run Compose with Docker and read a clean CI 
 \section{Requirement traceability}\label{appA}
 \autoref{t-trace} links groups of requirements to the architecture element, the code and the tests. A test path is relative to \code{backend/\allowbreak{}tests}, unless it ends in \code{.\allowbreak{}tsx} or \code{.\allowbreak{}spec.\allowbreak{}ts}. The full table with every requirement ID is in the test report of the repository.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering\vendorfont
 \caption{Requirement groups, architecture element, implementation, tests and status.}\label{t-trace}
 \begin{tabular}{Y{0.15}Y{0.15}Y{0.26}Y{0.32}Y{0.12}}

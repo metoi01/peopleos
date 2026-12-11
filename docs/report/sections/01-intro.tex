@@ -30,7 +30,7 @@ The name says what the product is: an operating system for people work. The logo
 \bottomrule
 \end{tabular}
 \end{table}
-The shared platform adds \var{TABLESPLAT} tables for identity, audit and notifications, and \var{OPSPLAT} operations for sign-in, accounts, the directory and health checks. The whole system has \var{TABLES} tables and \var{OPS} API operations. All 19 sub-features of the module catalogue and all \var{FRROWS} functional requirement rows are implemented (FR-PLAT-005). Section~\ref{s9-1} names the limits of each feature.
+The shared platform adds \var{TABLESPLAT} tables for identity, audit and notifications, and \var{OPSPLAT} operations for sign-in, accounts, the directory and health checks. The whole system has \var{TABLES} tables and \var{OPS} API operations. All 19 sub-features and all \var{FRLEAF} functional requirements are implemented (FR-PLAT-005). Section~\ref{s9-1} names the limits of each feature.
 
 \needspace{6\baselineskip}\subsection{Scope and the instructor’s messages}\label{s1-3}
 The first handout asked for one module only. On 27 November 2026 the instructor asked the groups to implement all four HRM modules. The updated handout says “Implement the whole HRM.” We therefore built all four modules, with one vertical slice for each PDF item (1.2.1 to 4.2.4).
@@ -64,7 +64,7 @@ Screenshots, diagrams, code excerpts, 30 pages at most & 4, 5, all\\\bottomrule
 \end{table}
 
 \needspace{6\baselineskip}\subsection{Conventions}\label{s1-5}
-Requirement IDs start with FR for functional and QA for quality requirements. An ADR is an architecture decision record: a short note with the context, the decision and its cost. The demo company, Corvane Industries, its people, pay rates and data are all made up. Each measured result names the date of its run.
+Requirement IDs start with FR for functional and QA for quality requirements. An ADR is an architecture decision record: a short note with the context, the decision and its cost. The demo company, Corvane Industries, its people, pay rates and data are all made up. Each measured result names the date of its run. T numbers name threats in our threat model. A p95 time is the time within which 95 \% of requests finish. AUC measures how well a model ranks leavers above stayers: 0.5 is chance and 1.0 is perfect.
 
 The code is in the GitHub repository \url{https://github.com/metoi01/peopleos}. The README.md at the repository root explains the structure, how to run the project and where the tests are. The repository holds \var{SCREENSHOTS}{} screenshots; this report shows a selection.
 

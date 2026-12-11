@@ -40,7 +40,7 @@ The central design rule is that authorization comes before retrieval. Rules clas
 Employees send requests, and managers or the People team approve them. The employee fills a short form and sees who will decide (\autoref{f-wf}). The approver finds the request in an inbox, and every request keeps a history. Four design decisions make the engine safe.
 
 \begin{enumerate}
-\item \textbf{Legal moves are data.} The state machine lists every allowed combination of state, action and guard in one table (\autoref{c-state}). Everything else raises an error. A test walks through all 112 combinations.
+\item \textbf{Legal moves are data.} The state machine lists every allowed combination of state, action and guard in one table (\autoref{c-state}). Everything else raises an error. A test walks through all 112 combinations (8 states, 7 actions, guard true or false).
 \item \textbf{Permission is not enough.} A user needs the approval permission and must be the assignee of the step. Nobody may decide their own request.
 \item \textbf{Retries are safe.} A client may send the same submission twice with an idempotency key. The server returns the first request. A reused key with a different body gets 422.
 \item \textbf{Concurrent decisions are serialized.} A row lock makes the second approver wait and then fail with 409 (\autoref{c-lock}). Two managers who approve the same leave in the same moment book it once.
