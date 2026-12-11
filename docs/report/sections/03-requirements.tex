@@ -2,7 +2,7 @@
 \subsection{Quality attributes and their scenarios}\label{s3-1}
 The assignment names four quality attributes that customers ask for: security, data privacy, high performance and reliability. We treat them as the main drivers of the architecture. We add modifiability and testability, because a small team builds four large modules in one term.
 
-A quality attribute scenario makes a wish measurable. It names a source, a stimulus, an environment, an artifact, a response and a response measure. \autoref{t-qas} shows the \var{QAS}{} scenarios that drive the design. The targets are proposals, and sections~\ref{s6} and~\ref{s8} report what we measured.
+A quality attribute scenario makes a wish measurable: a stimulus, the response and a measure. \autoref{t-qas} shows the \var{QAS}{} scenarios that drive the design. Sections~\ref{s6} and~\ref{s8} report what we measured.
 
 \begin{table}[!htbp]
 \centering\tablefont
@@ -51,7 +51,7 @@ Some scenarios want different things, and we chose a side in four cases.
 \end{itemize}
 
 \needspace{6\baselineskip}\subsection{Main requirements}\label{s3-2}
-The requirement catalogue holds \var{FRLEAF} leaf functional requirements (plus 15 parent rows) and 43 quality requirements. Each one has a priority (must, should, could), acceptance criteria and test IDs. All \var{FRROWS} functional rows, leaf and parent, are implemented, and none is partial. Quality targets that are not met are in sections~\ref{s8} and~\ref{s9}. \autoref{t-req} gives the count for each area, and a row lists the main requirements of its area, not every one.
+The requirement catalogue of the repository holds \var{FRROWS} functional and 43 quality requirements, each with a priority (must, should, could), acceptance criteria and tests. All functional requirements are implemented. Quality targets that are not met are in section~\ref{s8}. \autoref{t-req} summarises the main requirements of each area.
 
 \begin{table}[!htbp]
 \centering\tablefont
@@ -76,11 +76,11 @@ Decision support (FR-DECISION, 8) & Score skills against role profiles with a vi
 \arrayrulecolor{linec}\hline
 Engagement (FR-ENGAGE, 7) & Run surveys, optionally anonymous. Give HR a feedback inbox without identities. Support recognition. Estimate sentiment of free text. Report only groups of 5 or more. Resist difference attacks. & M \\
 \arrayrulecolor{linec}\hline
-Security (QA-SEC, 11) & Require a session on every route. Check resources by role and relationship. Lock accounts after repeated failures. Hash passwords with scrypt. Store only hashes of session tokens. Protect state changes against CSRF. Send security headers. Hide stack traces. Keep a tamper-evident audit log. Keep authorization outside the model. & M \\
+Security (QA-SEC, 11) & Require a session on every route except sign-in, activation and health checks. Check resources by role and relationship. Lock accounts after repeated failures. Hash passwords with scrypt. Store only hashes of session tokens. Protect state changes against CSRF. Send security headers. Hide stack traces. Keep a tamper-evident audit log. Keep authorization outside the model. & M \\
 \arrayrulecolor{linec}\hline
 Privacy (QA-PRIV, 9) & Return only fields the viewer may see. Keep passwords, tokens and pay values out of logs. Protect anonymous answers. Send minimum data to an external model. & M \\
 \arrayrulecolor{linec}\hline
-Performance (QA-PERF, 8) & p95 under 300 ms for ordinary reads at 100 users. Cap page size at 100. Measure model latency apart from backend latency. Role matching under 300 ms at 5,000 employees (not met). & M, S \\
+Performance (QA-PERF, 8) & p95 under 300 ms for ordinary reads at 100 users. Page long lists. Measure model latency apart from backend latency. Role matching under 300 ms at 5,000 employees (met only on a quiet machine). & M, S \\
 \arrayrulecolor{linec}\hline
 Reliability (QA-REL, 8) & Readiness fails when the database is down. A transaction commits before the response leaves. Unfinished work survives a worker crash. Concurrent approvals decide once. Model failure degrades to a template answer. & M, S \\
 \arrayrulecolor{linec}\hline

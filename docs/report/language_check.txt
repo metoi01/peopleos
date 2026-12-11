@@ -1,7 +1,7 @@
 Language check
-  fragments and sentences checked : 1830 (12986 words)
-  average length, all fragments   : 7.1 words
-  average length, sentences of 6+ : 11.4 words (932 sentences)
+  fragments and sentences checked : 1772 (12378 words)
+  average length, all fragments   : 7.0 words
+  average length, sentences of 6+ : 11.3 words (893 sentences)
   longest sentence                : 25 words
   sentences longer than 25 words : 0
   forbidden words and patterns    : none
@@ -9,5 +9,5 @@ Language check
     25: The updated handout says "Implement the whole HRM." We therefore built all four modules, with one vertical slice for each PDF item (1.2.1 to...
     25: The cycle test found a real cycle between identity and audit: the audit router needed the login code of identity, and identity wrote audit e...
     25: Overtime above 45 hours a week is paid once, also when its week is approved late, and part months and unpaid days reduce the pay.
-    25: These are headcount, full-time equivalent, turnover, voluntary turnover, absenteeism, time to fill, offer acceptance, open requisitions, rev...
     25: A crash after delivery but before the "published" mark causes a second delivery, and the unique key on (event, recipient) turns it into one ...
+    25: Playwright tests in files (11 Dec): 104 passed , 6 skipped, 0 failed, in two full runs; production build and phone specs 16 passed , 1 skipp...

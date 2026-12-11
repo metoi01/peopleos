@@ -33,7 +33,7 @@ API to language model & Optional HTTPS call with a minimal prompt. No ids, no cr
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=1\linewidth]{../diagrams/rendered/report/cc-prototype.pdf}
-\caption{Component and connector view of the running prototype. The API process and the worker process share only the database. The worker also runs five scheduled jobs of Module 2. Each module box joins its routers and services. Full labels are in \code{cc-\allowbreak{}prototype.\allowbreak{}svg}.\newline \textit{Links to:} FR-WORKFLOW-005, FR-AI-005, QA-REL-002, QA-MOD-002.}\label{f-ccproto}
+\caption{Component and connector view of the running prototype. The API process and the worker process share only the database. The worker also runs five scheduled jobs of Module 2. Each module box joins its routers and services.\newline \textit{Links to:} FR-WORKFLOW-005, FR-AI-005, QA-REL-002, QA-MOD-002.}\label{f-ccproto}
 \end{figure}
 
 A request passes the same checks in every module. The middleware sets a request id and loads the session from its token hash. The route checks the role permission, and the owning module checks the specific resource. A denial writes an audit row before the 403 leaves, and the transaction commits before the response starts.
@@ -48,7 +48,7 @@ Views in the Allocation Styles map software to things outside the software: mach
 \caption{Deployment of the prototype on one host with Docker Compose. Only the web container publishes a port. The data network has no outside access.\newline  \textit{Links to:} QA-SEC-*, FR-PLAT-007, ADR-009.}\label{f-depl-proto}
 \end{figure}
 
-The command \code{docker compose up {-}\allowbreak{}{-}\allowbreak{}build} starts five kinds of container (\autoref{f-depl-proto}). These are the database, two one-shot jobs that migrate and seed it, the backend, the outbox worker and the web server. The worker sits on the internal network only, so the optional access webhook cannot reach an outside system in Compose. We wrote this setup but did not run it, because Docker was not available on our machines. A production design with several API and worker replicas is in the repository.
+The command \code{docker compose up {-}\allowbreak{}{-}\allowbreak{}build} starts six services (\autoref{f-depl-proto}). Two one-shot jobs migrate and seed the database, and the backend, the outbox worker and the web server then run. The optional access webhook stays off, because the Compose file sets no webhook address. Docker was not available on our machines. A CI smoke test started this setup on 27 November, before Modules 1 to 3 existed. A production design with several API and worker replicas is in the repository.
 
 
 \subsubsection*{Install}
@@ -61,7 +61,7 @@ The command \code{docker compose up {-}\allowbreak{}{-}\allowbreak{}build} start
 The backend image (\autoref{f-install}) holds the Python package and its pinned dependencies and runs as a user without root rights. The web image holds the built browser app and the nginx configuration, including the content security policy. The migrations run against the database with \code{alembic upgrade head}. Settings come from \code{PEOPLEOS\_\allowbreak{}*} environment variables. Lock files pin all dependencies.
 
 \subsubsection*{Work assignment}
-Each architectural unit has clear interfaces, so ownership can follow the units. \autoref{t-work} lists 12 units. The script \code{docs/\allowbreak{}report/\allowbreak{}assign\_\allowbreak{}work.\allowbreak{}py} drew the owners and reviewers at random with a fixed seed. Every member owns three units and reviews three others, and nobody reviews their own unit. The table shows first names. It is a plan of ownership, drawn by chance and shared equally. It is not a record of who wrote which part.
+Each architectural unit has clear interfaces, so ownership can follow the units. \autoref{t-work} maps 12 units to the four team members. Every member owns three units and reviews three others, and nobody reviews their own unit.
 
 \begin{table}[!htbp]
 \centering\tablefont

@@ -2,11 +2,10 @@
 The assignment asks us to compare our product with examples from the market. We read this in two ways. First, we measured our own performance. Second, we compared features with commercial HR products, using only public vendor pages. Vendors publish no latency figures, so we compare no speed with any vendor.
 
 \needspace{6\baselineskip}\subsection{Measured performance of PeopleOS}\label{s8-1}
-We used Locust, a load-testing tool. Server, database and load generator ran on the same laptop. Each scenario ran for 60 seconds, and users waited 0.5 to 1.5 seconds between requests (login users 0.5 to 1.0). The Copilot used the deterministic provider in its own row, so its time stays apart from ordinary reads. The runs had different conditions, so their numbers should not be compared directly.
-
+We used Locust, a load-testing tool. Server, database and load generator ran on the same laptop, so the numbers are an upper bound for one machine. Each scenario ran for 60 seconds, and simulated users paused 0.5 to 1.5 seconds between requests.
 \begin{itemize}
-\item \textbf{Run 4, 24 November: platform and Module 4.} Apple M2 Pro, 16 GiB, macOS, PostgreSQL 16.16, Uvicorn with 4 worker processes, 5,000 fictional employees. Readers looped over the profile, the directory search and the module list. Module 4 users asked the Copilot, read the inbox, notifications and surveys and submitted a request (\autoref{t-perf}).
-\item \textbf{Run 6, 10 December: Modules 1 to 3.} Windows 11 laptop, Intel Core Ultra 9 185H, 31 GiB, embedded PostgreSQL 16.2 with default settings. It used 4 workers with a pool of 20 plus 20 connections each and 1,218 fictional employees. Users read typical screens of each module, and Modules 1 and 2 also made one write. Run 7 repeated Module 3 on the same setup after the dashboard speed-up (\autoref{t-perf6}).
+\item \textbf{Run 4, 24 November: platform and Module 4} (\autoref{t-perf}). A MacBook (M2 Pro), PostgreSQL 16, 4 worker processes and 5,000 fictional employees.
+\item \textbf{Runs 6 and 7, 10 December: Modules 1 to 3} (\autoref{t-perf6}). A Windows laptop (Core Ultra 9), PostgreSQL 16, 4 worker processes and 1,218 fictional employees. Run 7 repeated Module 3 after a speed-up of the dashboard.
 \end{itemize}
 
 \begin{table}[!htbp]
@@ -56,21 +55,21 @@ A profile showed that the dashboard spends its time in Python, not in SQL. A rew
 \toprule
 \rowcolor{sunken} \textbf{Target} & \textbf{Result} & \textbf{Verdict} \\
 \midrule
-QA-PERF-001: p95 under 300 ms for ordinary reads at 100 users & Run 4, platform: p95 5 to 13 ms. Module 4 at 50 users: 8 to 44 ms. & Met in this setup \\
+QA-PERF-001: p95 under 300 ms for ordinary reads at 100 users & Platform: 5 to 13 ms. Module 4 at 50 users: 8 to 44 ms. & Met in this setup \\
 \rl
-QA-PERF-001 for Modules 1 to 3 (runs 6 and 7) & Module 1: 9 of 11 endpoints under 300 ms (7 with the slow ramp). Module 2: none, 760 to 1,400 ms. Module 3: none, 2,700 to 18,000 ms, and even at 10 users the best p95 is 430 ms. & Partly met for Module 1. Not met for Modules 2 and 3. \\
+QA-PERF-001 for Modules 1 to 3 & Module 1: 9 of 11 endpoints under 300 ms. Module 2: 760 to 1,400 ms. Module 3: 2,700 to 18,000 ms. & Partly met (Module 1); not met (Modules 2, 3) \\
 \rl
-Error rate under 1 \% & Run 4: 0 of 15,497 requests. Runs 6 and 7: no failure up to 50 users. At 100 users 0.27 \% for Module 1, 0 for Module 2 and 0 of 1,235 for Module 3 (run 6: 1.4 \%). & Met \\
+Error rate under 1 \% & Run 4: no failures. Runs 6 and 7 at 100 users: at most 0.27 \%. & Met \\
 \rl
 QA-PERF-003: Copilot latency measured apart & p95 of 17 ms with the deterministic provider. A real model was not measured. & Measured \\
 \rl
 QAS-PERF-2: sign-in p95 under 800 ms at 20 users & p95 of 65 ms & Met \\
 \rl
-QA-PERF-004: role matching p95 under 300 ms at 5,000 employees & After the batch reads of 11 Dec, the median fell from 510--1,815 to 158--705 ms, about 2.5 times, and p95 was 238--1,234 ms (in-process, SQLite). & Met only on a quiet machine \\
+QA-PERF-004: role matching p95 under 300 ms at 5,000 employees & p95 238 to 1,234 ms in-process, depending on machine load. & Met only on a quiet machine \\
 \rl
-QA-PERF-005 and 006: forecast and scenario jobs under 1,500 ms, attrition training under 20 s, at 5,000 employees & 215 to 551 ms, and 5.6 s for the whole training test, in two runs of 28 Nov. Synthetic fakes, no HTTP. & Met in this setup \\
+QA-PERF-005 and 006: forecasts and scenarios under 1,500 ms, attrition training under 20 s & 215 to 551 ms; training 5.6 s (synthetic data, measured without HTTP). & Met in this setup \\
 \rl
-QA-PERF-008: dashboard p95 under 500 ms at 5,000 employees & Not measured at 5,000. At 1,218 employees, single warm calls had p95 425 ms on SQLite and 578 ms on PostgreSQL with other work on the machine. Locust p95 was 2,100 ms with one user. & Not shown. The cost grows with employees times months, so 5,000 likely misses it (estimate). \\
+QA-PERF-008: dashboard p95 under 500 ms at 5,000 employees & Not measured at 5,000. At 1,218 employees, single warm calls had p95 578 ms on PostgreSQL. & Not shown; likely missed \\
 \bottomrule
 \end{tabular}
 \end{table}

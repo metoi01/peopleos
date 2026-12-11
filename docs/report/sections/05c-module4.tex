@@ -4,7 +4,7 @@ Module 4 was built first. It reads Modules 1, 2 and 3 through ports. Skills and 
 \subsubsection*{HR Copilot (4.2.1)}\label{s5-copilot}
 The HR Copilot answers questions about policy, pay, leave and benefits in plain language. In the demo it works without any language model. A rule-based composer builds each answer from the asker’s own record and from a versioned policy handbook, and the answer lists its sources. An optional adapter can call an OpenAI-compatible model instead. An answer from the model that cites none of the retrieved excerpts falls back to the template (FR-AI-005). Questions in English and Turkish are answered in the same language (FR-AI-008). For leave the Copilot reads the balances of the asker. For benefits it lists the asker’s own active plans through the port \code{BenefitsDirectory}. It cannot book leave or enrol anyone.
 
-The central design rule is that authorization comes before retrieval. Rules classify the question into an intent. A scope check refuses the question if it asks for another person’s pay or leave (\autoref{f-copilot}). This covers “his salary”, “my manager’s bonus”, names in lower case and employee numbers. For allowed questions, code reads facts about the signed-in employee only, and the id comes from the session and never from the question. The policy search ranks text chunks with BM25, a classic word-matching score, after the database has filtered the chunks by role. A citation guard then removes every citation that was not retrieved. A rate limit of 20 questions a minute per user protects the endpoint. The Copilot never writes the question or the answer text to logs or to the audit log.
+The central design rule is that authorization comes before retrieval. Rules classify the question into an intent. A scope check refuses the question if it asks for another person’s pay, leave or benefits (\autoref{f-copilot}, \autoref{c-scope}). This covers “his salary”, “my manager’s bonus”, names in lower case and employee numbers. For allowed questions, code reads facts about the signed-in employee only, and the id comes from the session and never from the question. The policy search ranks text chunks with BM25, a classic word-matching score, after the database has filtered the chunks by role. A citation guard then removes every citation that was not retrieved. A rate limit of 20 questions a minute per user protects the endpoint. The Copilot never writes the question or the answer text to logs or to the audit log.
 
 \begin{figure}[!htb]
 \centering
@@ -13,16 +13,27 @@ The central design rule is that authorization comes before retrieval. Rules clas
 \caption{Left: the Ask HR page. The first answer uses the leave balance of the asker and cites a policy. The second question is about a colleague, and the guard refuses it. Right: the same page at 390 px.\newline \textit{Links to:} FR-AI-001, FR-AI-002, QA-SEC-010, QA-USE-001. Decision: ADR-011.}\label{f-copilot}
 \end{figure}
 
-\begin{minipage}{\linewidth}\begin{lstlisting}[caption={\code{backend/\allowbreak{}app/\allowbreak{}modules/\allowbreak{}experience/\allowbreak{}copilot/\allowbreak{}intents.\allowbreak{}py}, lines 181--189. The scope check. It runs before any data is read. The service adds a directory lookup for names.\newline \textit{Links to:} FR-AI-002 and QA-SEC-010. Decision: authorization before retrieval, outside the model (ADR-011).},label={c-scope}]
-(*@\lnum{181}@*)    if intent not in (Intent.PAYROLL, Intent.LEAVE):
-(*@\lnum{182}@*)        return ScopeCheck(False)
-(*@\lnum{183}@*)    if _BULK.search(question) or _THIRD_PARTY.search(question):
-(*@\lnum{184}@*)        return ScopeCheck(True, "bulk_or_third_party")
-(*@\lnum{185}@*)    if _EMPLOYEE_NUMBER.search(question) or _POSSESSIVE_DATA.search(question):
-(*@\lnum{186}@*)        return ScopeCheck(True, "bulk_or_third_party", candidate_names(question))
-(*@\lnum{187}@*)    if _RELATION.search(question) and not _ADDRESSED.search(question):
-(*@\lnum{188}@*)        return ScopeCheck(True, "bulk_or_third_party", candidate_names(question))
-(*@\lnum{189}@*)    return ScopeCheck(False, None, candidate_names(question))
+\begin{minipage}{\linewidth}\begin{lstlisting}[caption={\code{backend/\allowbreak{}app/\allowbreak{}modules/\allowbreak{}experience/\allowbreak{}copilot/\allowbreak{}intents.\allowbreak{}py}, lines 208--228. The scope check for pay, leave and benefit questions, in English and Turkish. It runs before any data is read. The service adds a directory lookup for names.\newline \textit{Links to:} FR-AI-002 and QA-SEC-010. Decision: authorization before retrieval, outside the model (ADR-011).},label={c-scope}]
+(*@\lnum{208}@*)    if intent not in (Intent.PAYROLL, Intent.LEAVE, Intent.BENEFITS):
+(*@\lnum{209}@*)        return ScopeCheck(False)
+(*@\lnum{210}@*)    folded = fold_tr(question)
+(*@\lgap@*)
+(*@\lnum{213}@*)    strict = intent is not Intent.BENEFITS
+(*@\lnum{214}@*)    if _THIRD_PARTY.search(question) or _TR_THIRD_PARTY.search(folded):
+(*@\lnum{215}@*)        return ScopeCheck(True, "bulk_or_third_party")
+(*@\lnum{216}@*)    if _TR_BULK.search(folded) or (strict and _BULK.search(question)):
+(*@\lnum{217}@*)        return ScopeCheck(True, "bulk_or_third_party")
+(*@\lnum{218}@*)    if (
+(*@\lnum{219}@*)        _EMPLOYEE_NUMBER.search(question)
+(*@\lnum{220}@*)        or _POSSESSIVE_DATA.search(question)
+(*@\lnum{221}@*)        or _TR_POSSESSIVE.search(folded)
+(*@\lnum{222}@*)    ):
+(*@\lnum{223}@*)        return ScopeCheck(True, "bulk_or_third_party", candidate_names(question))
+(*@\lnum{224}@*)    if strict and _RELATION.search(question) and not _ADDRESSED.search(question):
+(*@\lnum{225}@*)        return ScopeCheck(True, "bulk_or_third_party", candidate_names(question))
+(*@\lnum{226}@*)    if _TR_RELATION.search(folded):
+(*@\lnum{227}@*)        return ScopeCheck(True, "bulk_or_third_party", candidate_names(question))
+(*@\lnum{228}@*)    return ScopeCheck(False, None, candidate_names(question))
 \end{lstlisting}\end{minipage}
 
 \subsubsection*{Intelligent workflow automation (4.2.2)}
@@ -89,5 +100,5 @@ Engagement lets HR open surveys and employees answer them, optionally without a 
 \end{figure}
 
 \needspace{6\baselineskip}\subsection{How the modules work together}\label{s5-flows}
-The modules meet only at ports. \var{FLOWS}{} tests follow one business event through the real adapters, with no fakes. A hire decision in Module 2 opens an onboarding case, and its approval creates the employee in Module 1. The person then shows up in the directory, the organisation data and Module 3. An approved offboarding case ends the job, removes the person from search and moves turnover. A sick leave request approved in Module 4 books the ledger and the balance and reaches the absence data of Module 3. A pay change and an approved pay run move labour cost in Module 3. A released review cycle moves the rating indicator. An internal promotion reaches the job history of Module 1 once. The leave flow found a real defect, described in section~\ref{s7}.
+The modules meet only at ports. \var{FLOWS}{} tests follow one business event through the real adapters, with no fakes. For example, a hire decision in Module 2 opens an onboarding case, and its approval creates the employee in Module 1. The person then appears in the directory and in the indicators of Module 3. In the same way, approved leave reaches the ledger and the absence data, and a pay run moves labour cost. The leave flow found a real defect (F11 in section~\ref{s7}).
 

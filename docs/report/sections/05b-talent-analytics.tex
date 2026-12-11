@@ -1,12 +1,12 @@
 \needspace{6\baselineskip}\subsection{Module 2: Talent acquisition and development}\label{s5-talent}
-\textbf{Recruiting (2.2.1).} Hiring managers raise requisitions with the skills and keywords they need, and HR approves them. Nobody approves their own requisition. HR adds candidates and applications. HR or the hiring manager uploads a CV as a .txt or text-based PDF file of at most 2 MB (FR-ATS-002a). Scanned, encrypted or active PDFs are refused (\autoref{f-m2b}). CV screening counts matching keywords and shows the exact terms behind the score. It never uses personal attributes, and a person decides every stage. Interviews have a panel, and each panelist gives structured feedback on their own interview only. The hiring manager records a hire or a reject. A hire locks the requisition and counts the hires under the lock, so two parallel hires cannot fill more places than the headcount. HR erases a candidate’s personal data by hand after the retention date, while stages and scores stay for the statistics (FR-ATS-009).
+\textbf{Recruiting (2.2.1).} Hiring managers raise requisitions with the skills and keywords they need, and HR approves them; nobody approves their own. HR or the hiring manager uploads a candidate’s CV as a .txt or text-based PDF file (FR-ATS-002a, \autoref{f-m2b}). Screening counts matching keywords and shows the exact terms behind the score, never personal attributes. Interview panelists give structured feedback, and the hiring manager records the decision, so a person decides every stage. A lock stops parallel hires from exceeding the headcount. After the retention date HR erases a candidate’s personal data, while stages and scores stay for the statistics (FR-ATS-009).
 
-\textbf{Onboarding and offboarding (2.2.2).} HR keeps versioned checklist templates. A hire opens an onboarding case, and HR opens an offboarding case for a leaver. A second HR user approves each case. The approval creates or ends the employee record in Module 1 in one transaction. Tasks go to HR, the manager, other departments and the person. HR tracks required documents and access grants (\autoref{f-m2}), and tasks and documents take attached files, deleted 365 days after a case closes. A leaver case cannot close while access is active. Grants and revokes go through the port \code{AccessProvisioner}. By default it only records them, and an operator can switch on a signed webhook to a real system (FR-LIFE-014).
+\textbf{Onboarding and offboarding (2.2.2).} A hire opens an onboarding case from a checklist template, and a leaver an offboarding case. A second HR user approves each case, and the approval creates or ends the employee record in Module 1 in one transaction. Tasks go to HR, the manager, other departments and the person, and can carry files (\autoref{f-m2}). A leaver case cannot close while access is still active. Access grants and revokes go through the port \code{AccessProvisioner}. By default it only records them, and an operator can switch on a signed webhook to a real system (FR-LIFE-014).
 
 \begin{figure}[!htb]
 \centering
 \shotcell{0.295}{965bp 440bp 36bp 520bp}{../screenshots/67-recruiting-cv-panel.png}\hfill\shotcell{0.695}{284bp 170bp 328bp 1060bp}{../screenshots/68-lifecycle-access-and-files.png}
-\caption{Module 2, parts of two screens at 1440 px. Left: the CV panel of an application with an uploaded .txt file and the accepted file types (\code{67-\allowbreak{}recruiting-\allowbreak{}cv-\allowbreak{}panel.\allowbreak{}png}). Right: offboarding tasks with the “Access: recorded” badge and an attached file (\code{68-\allowbreak{}lifecycle-\allowbreak{}access-\allowbreak{}and-\allowbreak{}files.\allowbreak{}png}).\newline \textit{Links to:} FR-ATS-002a, FR-LIFE-014, FR-LIFE-015.}\label{f-m2b}
+\caption{Module 2, parts of two screens at 1440 px. Left: the CV panel of an application with an uploaded .txt file and the accepted file types. Right: offboarding tasks with the “Access: recorded” badge and an attached file.\newline \textit{Links to:} FR-ATS-002a, FR-LIFE-014, FR-LIFE-015.}\label{f-m2b}
 \end{figure}
 
 \textbf{Performance and goals (2.2.3).} HR runs review cycles with fixed phases. Goals are objectives, key results and KPIs in a tree, and progress rolls up the tree. Employees write a self review and managers review their reports. HR calibrates the ratings and releases the cycle, and employees see results only after release. 360 feedback is anonymous. The person who asks and the managers above the subject cannot answer. Nobody, HR included, reads the summary while the phase is open, and it needs 5 answers (finding F1 in section~\ref{s7}).
@@ -18,49 +18,49 @@
 \begin{figure}[!htb]
 \centering
 \shotcell{0.497}{284bp 260bp 420bp 125bp}{../screenshots/41-lifecycle-case.png}\hfill\shotcell{0.493}{276bp 288bp 545bp 185bp}{../screenshots/59-careers-succession.png}
-\caption{Module 2, left part of two screens at 1440 px. Left: an offboarding case with its tasks by owner (\code{41-\allowbreak{}lifecycle-\allowbreak{}case.\allowbreak{}png}). Right: succession plans of critical positions with the risk of loss and the successors (\code{59-\allowbreak{}careers-\allowbreak{}succession.\allowbreak{}png}). Names are made up.\newline \textit{Links to:} FR-LIFE-004, FR-CAREER-009.}\label{f-m2}
+\caption{Module 2, left part of two screens at 1440 px. Left: an offboarding case with its tasks by owner. Right: succession plans of critical positions with the risk of loss and the successors. Names are made up.\newline \textit{Links to:} FR-LIFE-004, FR-CAREER-009.}\label{f-m2}
 \end{figure}
 
 \needspace{6\baselineskip}\subsection{Module 3: People analytics and workforce intelligence}\label{s5-analytics}
 Module 3 stores only results. It reads employees, absences, pay totals, goals and skills from the other modules through ports. Every port call is one bulk read, and no call is made for each employee (ADR-012). Numbers are therefore as fresh as the source tables. The cost is work at request time, and the dashboard is slow under load (section~\ref{s8}).
 
-\textbf{Dashboard (3.2.1).} It shows twelve indicators (\autoref{f-m3}) and output per FTE. These are headcount, full-time equivalent, turnover, voluntary turnover, absenteeism, time to fill, offer acceptance, open requisitions, review rating, two labour cost measures and goal attainment. Goal attainment and review rating are labelled “indicator of effort and results”. Productivity is “Output per FTE (month)”: work output that HR enters by hand, divided by the FTE of the month (FR-DASH-010). Without entries it shows nothing, and the seed values are fictional (\autoref{f-m3b}). Each one has a plain-word formula and a 12-month trend. A manager sees only their reporting tree, and pay-based indicators need the cost permission.
+\textbf{Dashboard (3.2.1).} It shows twelve workforce indicators (\autoref{f-m3}). They cover headcount and FTE, turnover, absenteeism, recruiting, reviews, goals and labour cost. Productivity is “Output per FTE (month)”: work output that HR enters, divided by the FTE of the month (FR-DASH-010, \autoref{f-m3b}). Each indicator has a plain-word formula and a 12-month trend. A manager sees only their own reporting tree, and pay-based indicators need the cost permission.
 
 \begin{figure}[!htb]
 \centering
 \shotcell{0.96}{36bp 440bp 716bp 318bp}{../screenshots/69-analytics-output-per-fte.png}
-\caption{Output per FTE, the left part of the indicators screen (fictional seed values). The file \code{69-\allowbreak{}analytics-\allowbreak{}output-\allowbreak{}per-\allowbreak{}fte.\allowbreak{}png} joins two captures side by side; the second one, the form where HR enters a month’s output, is not shown here.\newline \textit{Links to:} FR-DASH-010.}\label{f-m3b}
+\caption{Output per FTE, the left part of the indicators screen (fictional seed values).\newline \textit{Links to:} FR-DASH-010.}\label{f-m3b}
 \end{figure}
 
 \textbf{Small groups.} No value built from fewer than 5 people is shown. Hiding one small cell is not enough, because the total minus the visible cells would reveal it. The rule also hides the next smallest cell, and it hides the total when no partner cell exists. \autoref{c-supp} shows the rule.
 
 \textbf{Forecasting and scenarios (3.2.2, 3.2.5).} HR forecasts headcount, FTE or labour cost with two methods: a moving average and Holt’s linear trend. The code hides the last 6 months, fits both methods on the rest and picks the one with the lower error. The screen shows both errors and an approximate 95\% range, and it says that the range is no guarantee. A business objective gives a staffing gap, capacity and personnel cost. Scenarios simulate 12 months of hiring, restructuring and pay-raise levers next to a baseline. Each result lists its assumptions. HR saves scenarios and compares two to four of them.
 
-\textbf{Attrition prediction (3.2.3).} The model is a logistic regression written in pure Python, with no machine learning library. It uses 7 job-related features. A guard rejects any feature name that contains a protected attribute. Training uses past leavers and tests on held-out rows. A model with a test AUC under 0.60 cannot be activated, and one model is active at a time. Each score shows its three biggest reasons in plain words. Only an HR administrator reads scores, every view is audited, and a human records a decision with a note. Nothing happens automatically. The data is synthetic, and every screen says so. The AUC values prove that the pipeline works. They say nothing about real people. A group check compares flag rates by department, tenure band and age band (FR-ATTR-009). Age is read for this audit only, never as a model input. A test trains on the seeded history and checks the 0.60 floor (test AUC \var{SEEDAUC}).
+\textbf{Attrition prediction (3.2.3).} The model is a logistic regression written in pure Python, with no machine learning library. It uses 7 job-related features. A guard rejects any feature name that contains a protected attribute. Training uses past leavers and tests on held-out rows. A model with a test AUC under 0.60 cannot be activated, and one model is active at a time. Each score shows its three biggest reasons in plain words. Only an HR administrator reads scores, every view is audited, and a human records a decision with a note. Nothing happens automatically. The data is synthetic, and every screen says so. The AUC values prove that the pipeline works. They say nothing about real people. A group check compares flag rates by department, tenure band and age band (FR-ATTR-009). Age is read for this audit only, never as a model input. A test trains on the seeded history and checks the 0.60 floor.
 
 \textbf{Skills intelligence (3.2.4).} HR sees how many people hold each skill by department, the gaps against targets and how many people are ready for each role. Role match scores come from Module 4 through the \code{RoleMatcher} port, so both screens show the same number.
 
 \begin{figure}[!htb]
 \centering
 \shotcell{0.55}{284bp 130bp 380bp 85bp}{../screenshots/63-manager-indicators.png}\hfill\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}\shotframe{\includegraphics[trim=284bp 515bp 545bp 100bp,clip,width=\dimexpr\linewidth-0.8pt\relax]{../screenshots/62-attrition-person.png}}\\[0.8mm]\shotframe{\includegraphics[trim=284bp 120bp 607bp 400bp,clip,width=0.898\linewidth]{../screenshots/62-attrition-person.png}}\end{minipage}
-\caption{Module 3, left part of two screens at 1440 px. Left: indicators for a manager, where groups under 5 people are hidden (\code{63-\allowbreak{}manager-\allowbreak{}indicators.\allowbreak{}png}). Right: one attrition score with the synthetic-data label, the note that it is not a decision, and its three reasons (\code{62-\allowbreak{}attrition-\allowbreak{}person.\allowbreak{}png}).\newline \textit{Links to:} FR-DASH-004, FR-DASH-005, FR-ATTR-005, FR-ATTR-008.}\label{f-m3}
+\caption{Module 3, left part of two screens at 1440 px. Left: indicators for a manager, where groups under 5 people are hidden. Right: one attrition score with the synthetic-data label, the note that it is not a decision, and its three reasons.\newline \textit{Links to:} FR-DASH-004, FR-DASH-005, FR-ATTR-005, FR-ATTR-008.}\label{f-m3}
 \end{figure}
 
-\begin{minipage}{\linewidth}\begin{lstlisting}[caption={\code{backend/\allowbreak{}app/\allowbreak{}modules/\allowbreak{}analytics/\allowbreak{}domain.\allowbreak{}py}, lines 126--139. Cells under 5 people are hidden. If the hidden people are fewer than 5, the smallest visible cells are hidden too. Without a partner cell, the total is hidden as well.\newline \textit{Links to:} FR-DASH-005, QA-PRIV-007. Threat: T39. Pattern: small-group suppression.},label={c-supp}]
-(*@\lnum{126}@*)    hidden = {key for key, n in cells.items() if 0 < n < k}
-(*@\lnum{127}@*)    if not total_shown or not hidden:
-(*@\lnum{128}@*)        return hidden, total_shown
-(*@\lnum{129}@*)    hidden_people = sum(cells[key] for key in hidden)
-(*@\lnum{130}@*)    candidates = sorted(
-(*@\lnum{131}@*)        (key for key, n in cells.items() if key not in hidden and n > 0),
-(*@\lnum{132}@*)        key=lambda key: (cells[key], str(key)),
-(*@\lnum{133}@*)    )
-(*@\lnum{134}@*)    for key in candidates:
-(*@\lnum{135}@*)        if hidden_people >= k:
-(*@\lnum{136}@*)            break
-(*@\lnum{137}@*)        hidden.add(key)
-(*@\lnum{138}@*)        hidden_people += cells[key]
-(*@\lnum{139}@*)    return hidden, hidden_people >= k
+\begin{minipage}{\linewidth}\begin{lstlisting}[caption={\code{backend/\allowbreak{}app/\allowbreak{}modules/\allowbreak{}analytics/\allowbreak{}domain.\allowbreak{}py}, lines 129--142. Cells under 5 people are hidden. If the hidden people are fewer than 5, the smallest visible cells are hidden too. Without a partner cell, the total is hidden as well.\newline \textit{Links to:} FR-DASH-005, QA-PRIV-007. Threat: T39. Pattern: small-group suppression.},label={c-supp}]
+(*@\lnum{129}@*)    hidden = {key for key, n in cells.items() if 0 < n < k}
+(*@\lnum{130}@*)    if not total_shown or not hidden:
+(*@\lnum{131}@*)        return hidden, total_shown
+(*@\lnum{132}@*)    hidden_people = sum(cells[key] for key in hidden)
+(*@\lnum{133}@*)    candidates = sorted(
+(*@\lnum{134}@*)        (key for key, n in cells.items() if key not in hidden and n > 0),
+(*@\lnum{135}@*)        key=lambda key: (cells[key], str(key)),
+(*@\lnum{136}@*)    )
+(*@\lnum{137}@*)    for key in candidates:
+(*@\lnum{138}@*)        if hidden_people >= k:
+(*@\lnum{139}@*)            break
+(*@\lnum{140}@*)        hidden.add(key)
+(*@\lnum{141}@*)        hidden_people += cells[key]
+(*@\lnum{142}@*)    return hidden, hidden_people >= k
 \end{lstlisting}\end{minipage}
 
 \begin{minipage}{\linewidth}\begin{lstlisting}[caption={\code{backend/\allowbreak{}app/\allowbreak{}modules/\allowbreak{}analytics/\allowbreak{}attrition/\allowbreak{}ml.\allowbreak{}py}, lines 183--195. One step of the training loop of the logistic regression in plain Python. The step uses class weights. After the loop the intercept is moved back to the real base rate.\newline \textit{Links to:} FR-ATTR-002, QA-PRIV-009. Threat: T36.},label={c-logit}]

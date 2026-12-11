@@ -1,5 +1,5 @@
 \needspace{9\baselineskip}\section{Stakeholders and their expectations}\label{s2}
-We found 14 stakeholders. Six are roles that sign in to the product: employee, manager, HR specialist, HR administrator, system administrator and auditor. The others stand around the system. \autoref{t-stake} gives what each one expects and contributes, and the design decision and requirements it shaped.
+We found 14 stakeholders. Six are roles that sign in to the product: employee, manager, HR specialist, HR administrator, system administrator and auditor. The others stand around the system. \autoref{t-stake} gives what each one expects and contributes, and the design decisions and requirements it shaped. Developers, QA engineers and operations share one row.
 
 \begin{table}[!htbp]
 \centering\tablefont
@@ -24,11 +24,7 @@ Security officer & Proof that controls work. No leak through AI. No log tamperin
 \arrayrulecolor{linec}\hline
 Auditor\textsuperscript{\textdagger} & Read-only, complete, tamper-evident trail. & Compliance review & Audit read and verify. FR-PLAT-004, QA-SEC-009 \\
 \arrayrulecolor{linec}\hline
-Developers & Clear boundaries, fast tests, quick local setup. & Code and review & Modular monolith, boundary tests (ADR-001, ADR-003). QA-MOD-* \\
-\arrayrulecolor{linec}\hline
-QA engineers & Testable requirements. Predictable AI output. & Test design and load tests & Deterministic provider, injectable clock (ADR-007, ADR-010). QA-TEST-001 \\
-\arrayrulecolor{linec}\hline
-Operations & Predictable runtime. Graceful failure. & Monitoring, on-call & Request ids, readiness probe, outbox (ADR-006). QA-OBS-*, QA-REL-* \\
+Development and operations team & Clear module boundaries, fast and predictable tests, easy deployment and monitoring. & Code, reviews, tests, load tests, operation & Modular monolith with boundary tests, deterministic AI provider, request ids and readiness probe (ADR-001, ADR-003, ADR-006, ADR-010). QA-MOD-*, QA-TEST-*, QA-OBS-* \\
 \arrayrulecolor{linec}\hline
 Candidates & A fair, timely hiring process. & Applications and CV text & Explained screening score. A person decides every stage. FR-ATS-004, FR-ATS-006 \\
 \arrayrulecolor{linec}\hline
