@@ -19,17 +19,17 @@ Integration & 64 & Login, role matrix, audit API, catalogue, directory, health, 
 \rl
 Core HR (Module 1) & 542 & HRIS, organisation, time and leave, payroll, self-service, the leave ledger, seed. \\
 \rl
-Talent (Module 2) & 425 & Recruiting, onboarding and offboarding, performance, learning, careers and succession, port adapters, seed. \\
+Talent (Module 2) & 488 & Recruiting, onboarding and offboarding, performance, learning, careers and succession, port adapters, seed. \\
 \rl
-Analytics (Module 3) & 474 & Dashboard, forecasts and scenarios, attrition model, skills. \\
+Analytics (Module 3) & 512 & Dashboard, forecasts and scenarios, attrition model, skills. \\
 \rl
-Module 4 & 156 & Workflows, Copilot, decision support, engagement. \\
+Module 4 & 228 & Workflows, Copilot, decision support, engagement. \\
 \rl
 Security & 21 & Authentication on every route, peer pay denied, CSRF, role escalation, headers, log privacy, payroll log privacy. \\
 \rl
 Reliability & 10 & Commit before response, audit appends, lockout, outbox, approvals, leave ledger. Four need PostgreSQL. \\
 \rl
-Architecture & 130 & Layer and module rules, dependency matrix, table prefixes, single Alembic head, pure domain files, permission matrix against the code, frozen skills port. \\
+Architecture & 132 & Layer and module rules, dependency matrix, table prefixes, single Alembic head, pure domain files, permission matrix against the code, frozen skills port. \\
 \rl
 \textbf{Total} & \textbf{\var{BACKENDCOLLECTED}{}} & \var{BACKENDPASSED}{} passed, \var{BACKENDSKIPPED}{} skipped, 0 failed. On 28 November the total was 2,032. \\
 \bottomrule
@@ -42,7 +42,7 @@ Architecture & 130 & Layer and module rules, dependency matrix, table prefixes, 
 \toprule
 \rowcolor{sunken} \textbf{Suite} & \textbf{Result} \\
 \midrule
-Backend on SQLite (11 Dec) & \var{BACKENDCOLLECTED}{} collected, \textcolor{okc}{\var{BACKENDPASSED}{} passed}, \var{BACKENDSKIPPED}{} skipped, 0 failed, in 37 minutes 34 seconds. The skipped tests need PostgreSQL or a switch that is off by default. The first run of 10 December had 7 failures, explained in section~\ref{s7}. \\
+Backend on SQLite (11 Dec) & \var{BACKENDCOLLECTED}{} collected, \textcolor{okc}{\var{BACKENDPASSED}{} passed}, \var{BACKENDSKIPPED}{} skipped, 0 failed, in 40 minutes 4 seconds. The skipped tests need a live model (9), PostgreSQL (9) or a timing switch (1). The first run of 10 December had 7 failures, explained in section~\ref{s7}. \\
 \rl
 PostgreSQL 16.15 subset (11 Dec) & 167 collected, \textcolor{okc}{166 passed}, 1 skipped (SQLite-only by design), 0 failed, on a temporary cluster. It holds all 10 reliability tests, with the 4 concurrency tests, and 157 tests of row locks and the leave ledger. \\
 \rl
@@ -52,11 +52,11 @@ Migrations & \var{REVISIONS} revisions, one head, \code{\var{HEAD}}. On 11 Decem
 \rl
 Backend coverage (28 Nov) & \var{COVERAGE}{} \% of \var{STATEMENTS}{} statements, line coverage on SQLite. Not repeated after 28 November. \\
 \rl
-Lint, format, types (10 Dec) & \code{ruff check} and \code{ruff format} clean (367 files), \code{mypy} clean on 235 source files. Frontend (11 Dec): \code{eslint} clean, \code{tsc} 0 errors, \code{vite build} clean. \\
+Lint, format, types (11 Dec) & \code{ruff check}, \code{ruff format} and \code{mypy} clean. Frontend (11 Dec): \code{eslint} clean, \code{tsc} 0 errors, \code{vite build} clean. \\
 \rl
 Frontend unit tests (11 Dec) & \textcolor{okc}{\var{VITEST}{} passed} in \var{VITESTFILES}{} files with Vitest. \\
 \rl
-End-to-end tests & \var{E2E}{} tests in \var{E2EFILES}{} spec files, among them 11 phone tests and 15 accessibility tests (axe, 0 violations). SQLite, 11 Dec: \textcolor{okc}{\var{E2E}{} of \var{E2E}{} passed} in two full runs with the plain seed. PostgreSQL 16.2, 28 Nov: the 78 tests of that day passed twice. \\
+End-to-end tests & \var{E2E}{} tests in \var{E2EFILES}{} spec files. SQLite, 11 Dec, dev server: \textcolor{okc}{104 passed}, 6 skipped, 0 failed, in two full runs. Production build, service worker and phone specs: \textcolor{okc}{16 passed}, 1 skipped. The 15 axe tests found 0 violations after one real defect was fixed: the label of the bell’s “9+” count. PostgreSQL 16.2, 28 Nov: the 78 tests of that day passed twice. \\
 \rl
 Dependency audits (24 Nov) & No known vulnerabilities in Python packages, none high or critical in the frontend. We did not repeat the audits. \\
 \rl
@@ -105,7 +105,7 @@ QA-MOD-001 & A forbidden import fails the build. & \code{test\_\allowbreak{}cros
 \end{tabular}
 \end{table}
 \needspace{6\baselineskip}\subsection{Does the test measure anything? Mutation checks}\label{s6-3}
-A green test proves little. A test that stays green after we break the code measures nothing. So for important rules we did a mutation check: we changed the code on purpose, ran the guarding tests and saw them fail. On 28 November we made six changes in a throwaway copy of the code. The original files were not touched. \autoref{t-mut} lists them. Every change made tests fail. The older checks of 24 and 27 November are in the same table.
+A test that stays green after we break the code measures nothing. So for important rules we changed the code on purpose and checked that the guarding tests failed. On 28 November we made six changes in a throwaway copy of the code, and every one made tests fail (\autoref{t-mut}). The older checks of 24 and 27 November are in the same table.
 
 \begin{table}[!htbp]
 \centering\tablefont
