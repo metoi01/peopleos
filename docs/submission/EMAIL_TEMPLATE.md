@@ -90,7 +90,7 @@ Ad ve öğrenci numaraları `docs/report/main.tex` kapağından alındı. Numara
 - [ ] Alıcılarda `altunel@bilkent.edu.tr` ve Section TA adresi var. Section TA adresi ekipçe dolduruldu. / Both recipients are there; the Section TA address is filled in.
 - [ ] Dört üyenin hepsi gövdede: ad, soyad, e-posta, öğrenci numarası. Köşeli parantez kalmadı. / All four members are in the body with name, e-mail and student number. No bracket is left.
 - [ ] Öğrenci numaraları ekipçe teyit edildi. / The team confirmed the student numbers.
-- [ ] Rapor PDF'i `CS411_Project2_Report.pdf` adıyla ekte, yalnızca PDF. Sayfa sınırı aşılmadı (kapak dahil 30 sayfa). / Report PDF attached under that name, PDF only, page limit kept (30 pages including the cover).
+- [ ] Rapor PDF'i `CS411_Project2_Report.pdf` adıyla ekte, yalnızca PDF. Sayfa sınırı aşılmadı (kapak dahil 29 sayfa). / Report PDF attached under that name, PDF only, page limit kept (29 pages including the cover).
 - [ ] Rapor PDF'i son sürüm: kapak tarihi, sayılar (tablo, işlem, port) ve kapsam metni güncel. / Report PDF is the latest version: cover date, counts and scope text are current.
 - [ ] Son commit https://github.com/metoi01/peopleos deposuna itildi; belgeler son hâlinde (README, PROJECT_STATUS, TEST_REPORT). / The latest commit is pushed to the repository with the final documents.
 - [ ] Depo hocaya açık (görünürlük kontrol edildi); `.env` ve gerçek sır depoda yok. / The repository is open to the instructor (visibility checked); no `.env` or real secret in it.

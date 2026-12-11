@@ -24,14 +24,14 @@ The PostgreSQL subset found a real test defect: two new test files left a sessio
 ## Done on 11 Dec (so nobody repeats it)
 
 - Five features were built: CV file upload (2.2.1), access adapter and task files (2.2.2), Output per FTE (3.2.1), Copilot benefits and Turkish (4.2.1), service worker with an offline shell (1.2.5).
-- Report (30 pages), slides (19 pages), `QA_CHEATSHEET.md`, `DEMO_SCRIPT.md`, `PROJECT_STATUS.md`, `README.md`, `TEST_REPORT.md` and `THREAT_MODEL.md` (T1 to T63, T36 fixed) match these numbers.
+- Report (29 pages), slides (19 pages), `QA_CHEATSHEET.md`, `DEMO_SCRIPT.md`, `PROJECT_STATUS.md`, `README.md`, `TEST_REPORT.md` and `THREAT_MODEL.md` (T1 to T63, T36 fixed) match these numbers.
 - Three new screenshots (67 to 69) are in `docs/screenshots` and in the report. The Output per FTE entry form is not in the report; page 30 is almost full.
 - The compliance audit (Turkish, LaTeX) is in `docs/audit`; that folder is not tracked in git.
 
 ## Left to do
 
-1. **The tag `submission-2026-12-11` exists** (pushed). It marks the state that matches the report PDF and the slides. If `main` changes after this, either move the tag on purpose or point the e-mail at the tag: `https://github.com/metoi01/peopleos/tree/submission-2026-12-11`.
-2. **Report PDF for the e-mail.** Use `docs/report/PeopleOS_Report.pdf` and name it `CS411_Project2_Report.pdf`. Check it with `pdfinfo`: it must stay at 30 pages. Build with `sh docs/report/build.sh`. The folder `submission/` is git-ignored and may be old; do not use it without comparing it to `docs/report/PeopleOS_Report.pdf`.
+1. **The tag `submission-2026-12-11-final` exists** (pushed). It marks the state that matches the report PDF and the slides. If `main` changes after this, either move the tag on purpose or point the e-mail at the tag: `https://github.com/metoi01/peopleos/tree/submission-2026-12-11-final`.
+2. **Report PDF for the e-mail.** Use `docs/report/PeopleOS_Report.pdf` and name it `CS411_Project2_Report.pdf`. Check it with `pdfinfo`: it must stay at 30 pages or fewer (now 29). Build with `sh docs/report/build.sh`. The folder `submission/` is git-ignored and may be old; do not use it without comparing it to `docs/report/PeopleOS_Report.pdf`.
 3. **No zip.** It is over 20 MB. The e-mail carries the repository link and the report PDF.
 4. **Optional:** the e-mail template is `docs/submission/EMAIL_TEMPLATE.md`.
 5. **Optional, small:** the Output per FTE entry form has no screenshot in the report. The full PostgreSQL package and the coverage run could be repeated (about 3 hours for the full package).
