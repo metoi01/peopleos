@@ -63,10 +63,12 @@ def test_port_returns_only_the_requested_employees_active_enrolments(ctx: Ctx) -
         mine = port.active_benefits(me, "2026-11")
         theirs = port.active_benefits(other, "2026-11")
         past = port.active_benefits(me, "2020-06")
+        before = port.active_benefits(me, "2018-12")  # before the start period; inside the
+        # `with`, because a port used after the session closed would reopen it and never close it
     assert [b.plan_code for b in mine] == ["MEAL"] and {b.employee_id for b in mine} == {me}
     assert {b.plan_code for b in theirs} == {"PENSION", "HEALTH"}
     assert {b.plan_code for b in past} == {"MEAL", "TRANSPORT"}  # the period decides
-    assert port.active_benefits(me, "2018-12") == []  # before the start period
+    assert before == []
 
 
 def test_benefit_question_returns_own_record_and_policy_citation(ctx: Ctx) -> None:
