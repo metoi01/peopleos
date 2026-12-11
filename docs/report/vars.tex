@@ -1,16 +1,16 @@
 % Numbers used in the text. Change a number here only; the text reads it with \var{NAME}.
 % Sources: docs/testing/TEST_REPORT.md, PROJECT_STATUS.md, benchmarks/results/SUMMARY.md, and commands run on 28 Nov and 10 Dec 2026.
 % PGPASSED, PGSKIPPED and PGMINUTES come from the full backend package on PostgreSQL 16.2 on 28 Nov 2026 (main commit aa54813).
-% BACKENDPASSED, BACKENDSKIPPED, COVERAGE and STATEMENTS come from pytest --cov=app on SQLite, 28 Nov 2026.
+% COVERAGE and STATEMENTS come from pytest --cov=app on SQLite, 28 Nov 2026.
 \newcommand{\var}[1]{\csname var#1\endcsname}
-% Test numbers. Source: docs/testing/TEST_REPORT.md, final SQLite backend run of 11 Dec 2026 (main 3328c9d, 37 min 34 s).
-\expandafter\newcommand\csname varE2E\endcsname{104}          % Playwright tests, 78 of 78 passed twice on SQLite with the plain seed, 10 Dec 2026
-\expandafter\newcommand\csname varE2EFILES\endcsname{17}     % Playwright spec files
-\expandafter\newcommand\csname varVITEST\endcsname{706}      % Vitest, 10 Dec 2026
-\expandafter\newcommand\csname varVITESTFILES\endcsname{58}  % Vitest files, 10 Dec 2026
-\expandafter\newcommand\csname varBACKENDCOLLECTED\endcsname{2,316} % backend SQLite, 10 Dec 2026
-\expandafter\newcommand\csname varBACKENDPASSED\endcsname{2,297}
-\expandafter\newcommand\csname varBACKENDSKIPPED\endcsname{19}
+% Test numbers. Source: docs/testing/TEST_REPORT.md, final SQLite backend run of 11 Dec 2026 (commit c1e7c91, 40 min 4 s).
+\expandafter\newcommand\csname varE2E\endcsname{110}      % Playwright tests, 18 spec files, 11 Dec 2026
+\expandafter\newcommand\csname varE2EFILES\endcsname{18}      % Playwright spec files
+\expandafter\newcommand\csname varVITEST\endcsname{758}      % Vitest, 11 Dec 2026
+\expandafter\newcommand\csname varVITESTFILES\endcsname{60}      % Vitest files
+\expandafter\newcommand\csname varBACKENDCOLLECTED\endcsname{2,491}      % backend SQLite, 11 Dec 2026, commit c1e7c91
+\expandafter\newcommand\csname varBACKENDPASSED\endcsname{2,472}
+\expandafter\newcommand\csname varBACKENDSKIPPED\endcsname{19}      % 9 live model, 9 PostgreSQL, 1 timing
 \expandafter\newcommand\csname varTESTDATE\endcsname{11 December 2026}
 % PostgreSQL full package and coverage: 28 Nov 2026, not repeated.
 \expandafter\newcommand\csname varPGCOLLECTED\endcsname{2,032}
@@ -21,7 +21,7 @@
 \expandafter\newcommand\csname varSTATEMENTS\endcsname{21,548}
 \expandafter\newcommand\csname varSEEDAUC\endcsname{0.8592}  % test AUC of the seeded model, test_attrition_seed_auc passes on main
 % Counts of the code on 11 Dec 2026 (counted from backend/app, backend/openapi.json and the docs folders).
-\expandafter\newcommand\csname varSCREENSHOTS\endcsname{66}  % PNG files in docs/screenshots
+\expandafter\newcommand\csname varSCREENSHOTS\endcsname{69}      % PNG files in docs/screenshots
 \expandafter\newcommand\csname varADRS\endcsname{12}         % files in docs/adr
 \expandafter\newcommand\csname varREPORTDATE\endcsname{11 December 2026}
 \expandafter\newcommand\csname varTABLES\endcsname{109}      % distinct __tablename__ values in backend/app
