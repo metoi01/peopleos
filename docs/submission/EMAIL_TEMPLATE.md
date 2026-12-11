@@ -8,7 +8,7 @@ This file is a template, not a sent e-mail. The team fills every place marked `[
 
 | Ne / What | Son tarih / Due |
 |---|---|
-| Rapor (PDF) ve kod / Report (PDF) and code | 11 Aralık 2026, 23:59 / 11 Dec 2026, 23:59 |
+| Rapor (PDF) ve kod bağlantısı / Report (PDF) and code link | 11 Aralık 2026, 23:59 / 11 Dec 2026, 23:59 |
 | Sunum slaytı / Presentation slides | 12 Aralık 2026, 23:59 / 12 Dec 2026, 23:59 |
 
 ## Alıcılar / Recipients
@@ -36,13 +36,15 @@ Hüseyin Deniz Kurtulan - [e-posta yazın] - 22203720
 Burakhan Kaldırım - [e-posta yazın] - 22201808
 Ferit Bilgi - [e-posta yazın] - 22102554
 
-Attached: the report (CS411_Project2_Report.pdf) and the code
-(CS411_Project2_Code_peopleos.zip). The README.md is at the root of the
-zip, in the folder peopleos/. It explains how to run the system and
-where the tests are.
+Attached: the report (CS411_Project2_Report.pdf). The code is in the
+repository: https://github.com/metoi01/peopleos
+The README.md is at the root of the repository. It explains how to run
+the system and where the tests are. (The code zip is over 20 MB, so it is
+not attached.)
 
-[Repository link instead of the zip, if the team decides so: [bağlantı yazın].
-The README.md is at the root of the repository.]
+[Only if the team decides to send a zip instead: attach
+CS411_Project2_Code_peopleos.zip, with README.md at the root of the folder
+peopleos/, and remove the repository sentences above.]
 
 The presentation slides follow by 12 December 23:59.
 
@@ -62,9 +64,9 @@ Hüseyin Deniz Kurtulan - [e-posta yazın] - 22203720
 Burakhan Kaldırım - [e-posta yazın] - 22201808
 Ferit Bilgi - [e-posta yazın] - 22102554
 
-Ekler: rapor (CS411_Project2_Report.pdf) ve kod (CS411_Project2_Code_peopleos.zip).
-README.md zip içinde peopleos/ klasörünün kökündedir; çalıştırma ve test
-yerlerini anlatır.
+Ek: rapor (CS411_Project2_Report.pdf). Kod depoda: https://github.com/metoi01/peopleos
+README.md deponun kökündedir; çalıştırma ve test yerlerini anlatır.
+(Kod zip'i 20 MB'ı geçtiği için eklenmedi.)
 
 Sunum slaytı 12 Aralık 23:59'a kadar gönderilecektir.
 
@@ -79,8 +81,8 @@ Ad ve öğrenci numaraları `docs/report/main.tex` kapağından alındı. Numara
 | Dosya / File | Not |
 |---|---|
 | `CS411_Project2_Report.pdf` | Yalnızca PDF. Başka rapor biçimi eklenmez. / PDF only. No other report format. |
-| `CS411_Project2_Code_peopleos.zip` | Kod paketi. Depo dosyalarından üretilir; `.env`, `.git`, `node_modules`, `.venv` ve veri tabanı dosyaları girmez. `peopleos/README.md` kökte olmalı. / The code package, built from the repository files; no `.env`, `.git`, `node_modules`, `.venv` or database files. `peopleos/README.md` must be at the root. |
-| (ya da / or) depo bağlantısı | Depo görünürlüğü kullanıcının kararıdır (bkz. PROJECT_STATUS.md, Pending 4). Hocanın erişemediği bir bağlantı geçerli teslim sayılmaz; zip daha güvenlidir. / Repository visibility is the user's decision (see PROJECT_STATUS.md, Pending 4). A link the instructor cannot open is no delivery; the zip is safer. |
+| Depo bağlantısı / Repository link (birincil / primary) | https://github.com/metoi01/peopleos. Kod zip'i 20 MB'ı geçtiği için kod e-postaya eklenmez; ek yalnızca rapor PDF'idir. Hocanın açamadığı bir bağlantı geçerli teslim sayılmaz: göndermeden önce depo görünürlüğü kontrol edilir (bkz. PROJECT_STATUS.md, Pending 3). / The code zip is over 20 MB, so the code is not attached; the only attachment is the report PDF. A link the instructor cannot open is no delivery: check the repository visibility before sending (see PROJECT_STATUS.md, Pending 3). |
+| (yedek / fallback) `CS411_Project2_Code_peopleos.zip` | Yalnızca zip 20 MB'ın altına inerse ya da depo hocaya açılamazsa. `.env`, `.git`, `node_modules`, `.venv` ve veri tabanı dosyaları girmez; `peopleos/README.md` kökte olmalı. / Only if the zip gets under 20 MB or the repository cannot be opened by the instructor. No `.env`, `.git`, `node_modules`, `.venv` or database files; `peopleos/README.md` at the root. |
 
 ## Göndermeden önce kontrol listesi / Checklist before sending
 
@@ -90,9 +92,9 @@ Ad ve öğrenci numaraları `docs/report/main.tex` kapağından alındı. Numara
 - [ ] Öğrenci numaraları ekipçe teyit edildi. / The team confirmed the student numbers.
 - [ ] Rapor PDF'i `CS411_Project2_Report.pdf` adıyla ekte, yalnızca PDF. Sayfa sınırı aşılmadı (kapak dahil 30 sayfa). / Report PDF attached under that name, PDF only, page limit kept (30 pages including the cover).
 - [ ] Rapor PDF'i son sürüm: kapak tarihi, sayılar (tablo, işlem, port) ve kapsam metni güncel. / Report PDF is the latest version: cover date, counts and scope text are current.
-- [ ] Kod zip'i en son commit'ten üretildi; belgeler son hâlinde (README, PROJECT_STATUS, TEST_REPORT). `README.md` zip kökünde. / Code zip built from the latest commit, with the final documents; `README.md` at the zip root.
-- [ ] Zip içinde `.env`, gerçek sır, `.git`, `node_modules`, `.venv`, `.db` yok. / No `.env`, real secret, `.git`, `node_modules`, `.venv` or `.db` in the zip.
-- [ ] Depo bağlantısı kullanılacaksa depo hocaya açık. / If a repository link is used, the repository is open to the instructor.
+- [ ] Son commit https://github.com/metoi01/peopleos deposuna itildi; belgeler son hâlinde (README, PROJECT_STATUS, TEST_REPORT). / The latest commit is pushed to the repository with the final documents.
+- [ ] Depo hocaya açık (görünürlük kontrol edildi); `.env` ve gerçek sır depoda yok. / The repository is open to the instructor (visibility checked); no `.env` or real secret in it.
+- [ ] Ek yalnızca rapor PDF'i; kod zip'i eklenmedi (20 MB'ı geçiyor). / The only attachment is the report PDF; no code zip (over 20 MB).
 - [ ] Son tarih: rapor ve kod 11 Aralık 23:59. / Deadline: report and code 11 Dec 23:59.
 - [ ] Slayt (`docs/presentation/slides.pdf`) 12 Aralık 23:59'a kadar ayrıca gönderilecek; sayılar raporla aynı. / Slides are sent separately by 12 Dec 23:59; the numbers match the report.
 - [ ] Gönderilen e-postanın bir kopyası ekipte saklandı. / The team keeps a copy of the sent e-mail.
