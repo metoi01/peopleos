@@ -15,15 +15,15 @@ Between 2 and 11 December the open gaps in the four modules were closed (see "Wo
 
 ## Blocker
 
-There is no blocker now. The scope question of 2026-11-27 (all four modules) is answered in code: all four are built. One risk stays: the instructor gave no depth or grading detail in writing, and the written confirmation of scope and language (item 3 under Pending) is still missing.
+There is no blocker now. The scope question of 2026-11-27 (all four modules) is answered in code: all four are built. One risk stays: the instructor gave no depth or grading detail in writing. The team will not ask the instructor for a written approval of the language. The PDF has one language sentence, "Code should be Python or Go", and no separate sentence for the user interface. The backend is Python; the interface is React and TypeScript. This is an open decision (item 2 under Pending, [docs/FRONTEND_LANGUAGE_DECISION.md](docs/FRONTEND_LANGUAGE_DECISION.md)).
 
 ## Pending
 
 Only what is still open. Each item needs a person, a machine or a decision that this repository does not have.
 
 1. **Team confirmations.** Student numbers, e-mail addresses and the Section TA address. The names and numbers on the report cover come from `docs/report/main.tex`; this repository cannot prove them and holds no e-mail address. The team fills in [docs/submission/EMAIL_TEMPLATE.md](docs/submission/EMAIL_TEMPLATE.md).
-2. **Written confirmation from the instructor** of the scope and of the language (Python backend, React/TypeScript client, RC-002). The message of 2026-11-27 is not stored in the repository.
-3. **Repository visibility and push.** The report links to the code. The origin is a team member's account. Whether the instructor can see it is the user's decision; the code zip is the safer path.
+2. **Language of the user interface (open decision, RC-002).** The PDF has one sentence, "Code should be Python or Go"; it says nothing separate about the interface. The backend is Python, the interface is React and TypeScript. The team will **not** ask the instructor for written approval. Decide: keep the interface and state it in the report, or move it to Python or Go (days of work, and the 19 features must not break). Inventory, options and effort: [docs/FRONTEND_LANGUAGE_DECISION.md](docs/FRONTEND_LANGUAGE_DECISION.md); the hand-off list is [docs/HANDOFF.md](docs/HANDOFF.md). The message of 2026-11-27 is not stored in the repository.
+3. **Repository visibility.** The repository is https://github.com/metoi01/peopleos . The code zip is over 20 MB, so the e-mail carries the repository link and only the report PDF as attachment. The instructor must be able to open the link: check the visibility before sending.
 4. **A CI run.** The last known runs are from 2026-11-27, before Modules 1–3. After a push, read the run for the work of 2026-12-10 and 2026-12-11, including the PostgreSQL job.
 5. **Rehearsal of the demo commands** in `docs/presentation/DEMO_SCRIPT.md`, by the team, on the machine used for the talk.
 6. **Full PostgreSQL run and a new coverage measurement.** The last full run and the last coverage run are from 2026-11-28. On 2026-12-11 only a subset ran on PostgreSQL (the leave ledger and its concurrency proof).
@@ -61,7 +61,17 @@ Only what is still open. Each item needs a person, a machine or a decision that 
 | Requirement rows | 201 `FR-` rows and 43 `QA-` rows | table rows that start with `\| FR-` or `\| QA-` in `docs/requirements/REQUIREMENTS.md` (parent rows included; seven new: FR-ATS-002a, FR-AI-007, FR-AI-008, FR-ESS-010, FR-LIFE-014, FR-LIFE-015, FR-DASH-010) |
 | Screenshots | 66 | files in `docs/screenshots` |
 
-Earlier on 2026-12-11 (before the wave-3 features) the counts were 105 tables, 294 operations, 24 ports, 24 revisions and T1–T56. Before the activation links they were 104 tables, 290 operations, 24 ports, 23 revisions and T1–T55. The test counts in TEST_REPORT.md are not renewed: no full run has been made since the wave-3 tests were added. On 2026-12-10 they were 103 tables, 284 operations (76, 116, 28, 48 and 16), 22 ports, 20 revisions and T1–T53. On 2026-11-28 they were 99 tables, 265 operations (71, 113, 28 and 37 for the four modules), 19 ports and 15 revisions. A report, slides or test report that still shows an older number is out of date; the table above is the reference.
+### Test counts, measured on 2026-12-11 (shell runs of the lead, main `c1e7c91`; details in [TEST_REPORT.md](docs/testing/TEST_REPORT.md))
+
+| Suite | Result |
+|---|---|
+| Backend, SQLite, full package | 2,491 collected, **2,472 passed**, 19 skipped, 0 failed, 40 min 4 s. The 19 skips: 9 live LLM tests, 9 that need PostgreSQL (2 behind `PEOPLEOS_TEST_DATABASE_URL`, 2 row locking, 5 marked "requires PostgreSQL") and 1 timing test (`PEOPLEOS_PERF`). By folder: `core_hr` 542, `analytics` 512, `unit` 494, `talent` 488, `module4` 228, `architecture` 132, `integration` 64, `security` 21, `reliability` 10. |
+| Frontend unit (Vitest) | **758 tests in 60 files**, all passed |
+| End-to-end (Playwright) | **110 tests in 18 files.** Dev server, two full runs: 104 passed, 6 skipped, 0 failed. Production build, service worker and phone specs: 16 passed, 1 skipped |
+| Lint, types, migrations | `ruff check`, `ruff format --check` and `mypy` clean (239 files); one Alembic head, `merge_wave3_heads`; `alembic check` clean on SQLite |
+| PostgreSQL | Only a subset ran (Pending item 6); see TEST_REPORT.md |
+
+Earlier on 2026-12-11 (before the wave-3 features) the counts were 105 tables, 294 operations, 24 ports, 24 revisions and T1–T56. Before the activation links they were 104 tables, 290 operations, 24 ports, 23 revisions and T1–T55. The test counts above were measured on 2026-12-11 after the wave-3 tests were added (see "Test counts"). On 2026-12-10 they were 103 tables, 284 operations (76, 116, 28, 48 and 16), 22 ports, 20 revisions and T1–T53. On 2026-11-28 they were 99 tables, 265 operations (71, 113, 28 and 37 for the four modules), 19 ports and 15 revisions. A report, slides or test report that still shows an older number is out of date; the table above is the reference.
 
 ### Work of 2026-12-10 (in the code, with tests; the test names are in REQUIREMENTS.md)
 
@@ -273,9 +283,9 @@ Used: the `frontend-design` skill, the built-in browser, Playwright, Graphviz, L
 
 ## Next actions
 
-1. Team: confirm the student numbers, write the e-mail addresses and the Section TA address in the template, and send the e-mail with the report PDF and the code zip (or the repository link) by 11 Dec 23:59. Slides by 12 Dec 23:59.
-2. Copy the numbers of "Counts on 2026-12-11" into anything that still shows older ones, and rebuild the code zip after the documents are final.
+1. Team: confirm the student numbers, write the e-mail addresses and the Section TA address in the template, and send the e-mail with the report PDF and the repository link (https://github.com/metoi01/peopleos; the zip is over 20 MB) by 11 Dec 23:59. Slides by 12 Dec 23:59.
+2. Copy the numbers of "Counts on 2026-12-11" into anything that still shows older ones, and push the final documents to the repository (no code zip: it is over 20 MB).
 3. Push, and read the CI result for Modules 1–3 and the work of 2026-12-10 and 2026-12-11.
 4. Run the `peopleos-release-audit` skill before submitting.
-5. Ask the instructor to confirm the scope and the language in writing. Store the message in the repository.
-6. Decide the visibility of the repository.
+5. Decide the language of the user interface (Pending 2, [docs/FRONTEND_LANGUAGE_DECISION.md](docs/FRONTEND_LANGUAGE_DECISION.md)). The team does not ask the instructor.
+6. Check that the instructor can open https://github.com/metoi01/peopleos.
