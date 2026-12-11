@@ -219,4 +219,4 @@ Demo yedeği (sırayla): `16-new-request-form.png`, `14-request-detail-history.p
 - [ ] Yol A ya da B baştan sona çalıştı; seed `--reset --history` ile.
 - [ ] Dört profil açık, girişler yapılmış.
 - [ ] Kronometreyle tam prova: slaytlar 8:30, demo 5:20, toplam 14:00 civarı.
-- [ ] Slayt 12 test sayıları (11 Aralık: backend 2.297 geçti / 19 atlandı, Vitest 706, Playwright 104) son ölçümle aynı; PostgreSQL sonucu gelince eklendi.
+- [ ] Slayt 12 test sayıları (11 Aralık: backend 2.472 geçti / 19 atlandı / 2.491, Vitest 758, Playwright 110) son ölçümle aynı; yeni PostgreSQL alt küme sonucu gelince eklendi.
