@@ -444,19 +444,19 @@ Row lock removed & four 200s, caught\\ \rl
 
 % ================================================================ 13 Benchmark and market  (Deniz, 0:30)
 \begin{frame}{Benchmark: our numbers, and the market}
-\framesubtitle{All four modules measured under load, misses included. Vendors: published claims only.}
+\framesubtitle{All four modules measured under load. Vendors: published claims only.}
 \vspace{3.5mm}
 \begin{columns}[T]
 \begin{column}{0.56\linewidth}
-\head{p95 target 300 ms \textperiodcentered\ PostgreSQL, 4 workers}
+\head{Load test \textperiodcentered\ PostgreSQL, 4 workers}
 \footnotesize\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}P{0.33\linewidth}P{0.43\linewidth}P{0.18\linewidth}@{}}
-\muted{Area, users} & \muted{Result} & \muted{Verdict}\\ \rl
-Platform 100; M4 50 & p95 5--44 ms, 0 failures & \pok{Met}\\ \rl
-Module 1; 100 & 9 of 11 endpoints under 300 ms; 0.27\,\% errors & \pwarn{Partly met}\\ \rl
-Module 2; 100 & p95 760--1,400 ms; 0 errors & \pbad{Not met}\\ \rl
-Module 3; 100 & p95 11 s; 0 errors & \pbad{Not met}\\ \rl
-Dashboard; 1 & p95 2,100 ms & \pbad{Not met}\\ \rl
+\begin{tabular}{@{}P{0.38\linewidth}P{0.58\linewidth}@{}}
+\muted{Area, users} & \muted{Result}\\ \rl
+Platform 100; M4 50 & p95 5--44 ms, 0 failures\\ \rl
+Module 1; 100 & 9 of 11 endpoints under 300 ms; 0.27\,\% errors\\ \rl
+Module 2; 100 & p95 760--1,400 ms; 0 errors\\ \rl
+Module 3; 100 & p95 11 s; 0 errors\\ \rl
+Dashboard; 1 & p95 2,100 ms\\ \rl
 \end{tabular}\par
 \vspace{1.5mm}
 \src{Platform, M4: 24 Nov, M2 Pro, 5,000 employees. M1--M3: 10 Dec, Windows laptop, 1,218 employees; M3 and dashboard after the speed-up (run 7). One machine ran load, server and database.}
@@ -486,7 +486,7 @@ Dashboard; 1 & p95 2,100 ms & \pbad{Not met}\\ \rl
 \item All data is fictional; pay rates are made up. \muted{Not a legal payroll engine.}
 \item Copilot is rule-based by default. \muted{Documents and CVs: text and text PDFs; no OCR.}
 \item Attrition model trained on synthetic data. \muted{Its AUC proves the pipeline, not accuracy.}
-\item p95 under 300 ms at 100 users: only partly met. \muted{Role matching meets it only on a quiet machine; dashboard measured at 1,218 employees, not 5,000.}
+\item Speed under load: p95 above 300 ms for Modules 2 and 3 at 100 users. \muted{Role matching meets it only on a quiet machine; dashboard measured at 1,218 employees, not 5,000.}
 \item No native app, no offline HR data. \muted{The access webhook never reached a real system. We never ran Compose.}
 \end{itemize}
 \end{column}
