@@ -328,7 +328,8 @@ def test_only_hr_may_enter_output_and_a_refusal_is_audited(
     c = ctx.as_role(role)
     assert _enter(ctx, c, measure="Orders shipped", value=10).status_code == 403
     assert c.get(f"{API}/output-entries").status_code == 403
-    assert ctx.db().execute(select(func.count()).select_from(PaOutputEntry)).scalar_one() == 0
+    with ctx.db() as db:  # closed again; an open session blocks drop_all on PostgreSQL
+        assert db.execute(select(func.count()).select_from(PaOutputEntry)).scalar_one() == 0
     denied = [e for e in _events(ctx, "access.denied") if e.actor_user_id == ctx.user_id(role)]
     assert len(denied) == 2
 

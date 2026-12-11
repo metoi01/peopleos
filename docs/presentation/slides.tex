@@ -413,10 +413,10 @@ Ports and adapters & A module reads another module's tables & 25 ports, wired in
 \head{Latest runs}
 \footnotesize
 \begin{tabular}{@{}P{0.40\linewidth}P{0.56\linewidth}@{}}
-Backend, full run, 11 Dec & 2,297 passed, 19 skipped, 0 failed\\ \rl
-Frontend, Vitest, 11 Dec & 706 passed in 58 files\\ \rl
-End to end, Playwright, 11 Dec & 104 of 104 in 17 files, two runs; axe: 0 violations\\ \rl
-PostgreSQL 16.15 subset, 11 Dec & 166 passed, 1 skipped (SQLite-only), 0 failed of 167\\ \rl
+Backend, SQLite, 11 Dec & 2,472 passed, 19 skipped, 0 failed of 2,491\\ \rl
+Frontend, Vitest, 11 Dec & 758 passed in 60 files\\ \rl
+End to end, Playwright, 11 Dec & 110 tests in 18 files, all passed; axe: 0 violations\\ \rl
+PostgreSQL 16.15 subset, 11 Dec & 282 passed, 1 skipped (SQLite-only), 0 failed of 283\\ \rl
 Full PostgreSQL run; line coverage & 28 Nov only (97.7\,\%); not renewed\\ \rl
 \end{tabular}\par
 \vspace{2mm}
@@ -435,7 +435,7 @@ Row lock removed from approvals & four 200s, caught\\ \rl
 \src{Eight deliberate breaks (24 and 28 Nov 2026), every one caught.}
 \end{column}
 \end{columns}
-\note{Hüseyin Deniz (0:35). Rakamları tarihleriyle söyle: backend, Vitest ve Playwright 11 Aralık; kapsam 28 Kasım, yenilenmedi. PostgreSQL 16.15 alt kümesi 11 Aralık: 167 testten 166 geçti, 1 atlandı (yalnız SQLite, tasarım gereği), 0 başarısız; eş zamanlılık (reliability, 10 test), satır kilidi, izin defteri, migrasyon gidiş-dönüş ve seed --reset --history PostgreSQL'de temiz. Tam paket PostgreSQL koşusu ve kapsam hâlâ 28 Kasım; bunu açıkça söyle. Test adları gereksinim kimliğini taşır; katalogdaki 950 test adının hepsi gerçekten var. Yeşil test tek başına kanıt değildir: kodu bilerek bozduk, testler kırmızıya döndü. Dürüstlük: CI'nin son koşusu 27 Kasım, Modül 1-3'ü görmedi.}
+\note{Hüseyin Deniz (0:35). Rakamları tarihleriyle söyle: backend SQLite tam koşu 11 Aralık (c1e7c91), Vitest ve Playwright 11 Aralık; Playwright dev sunucusunda iki tam koşu temiz, service worker ve telefon spec'leri üretim derlemesinde geçti; ruff ve mypy temiz; kapsam 28 Kasım, yenilenmedi. PostgreSQL 16.15 alt kümesi 11 Aralık (main 833336c): 283 testten 282 geçti, 1 atlandı (yalnız SQLite, tasarım gereği), 0 başarısız; eş zamanlılık, satır kilidi, izin defteri ve yeni özelliklerin testleri; migrasyon gidiş-dönüşü yeni head'de temiz; seed --reset --history 3 kez temiz. Bulunan kusur: iki yeni test dosyası PostgreSQL'de oturumu açık bırakıp takılıyordu (SQLite'ta görünmez); test kodunda düzeltildi. Tam paket PostgreSQL koşusu ve kapsam hâlâ 28 Kasım; bunu açıkça söyle. Test adları gereksinim kimliğini taşır; katalogdaki 950 test adının hepsi gerçekten var. Yeşil test tek başına kanıt değildir: kodu bilerek bozduk, testler kırmızıya döndü. Dürüstlük: CI'nin son koşusu 27 Kasım, Modül 1-3'ü görmedi.}
 \end{frame}
 
 % ================================================================ 13 Benchmark and market  (Deniz, 0:30)
@@ -530,7 +530,7 @@ Code on the server decides access, and every denial is audited.\\
 Where data is fictional or synthetic, the screen says so.
 \end{minipage}
 \vfill
-\hspace*{2mm}{\color{railink}\fontsize{10}{13}\selectfont Questions \textperiodcentered\ github.com/feritbilgi75/peopleos}
+\hspace*{2mm}{\color{railink}\fontsize{10}{13}\selectfont Questions \textperiodcentered\ github.com/metoi01/peopleos}
 \vspace*{9mm}
 \note{Hüseyin Deniz (0:10). Üç cümlelik kapanış, sonra soru-cevap (5 dk). Cevaplar: QA\_CHEATSHEET.md. Soruyu konusu kimdeyse o yanıtlar.}
 \end{frame}}

@@ -1,7 +1,7 @@
 Language check
-  fragments and sentences checked : 2083 (15007 words)
+  fragments and sentences checked : 2092 (15098 words)
   average length, all fragments   : 7.2 words
-  average length, sentences of 6+ : 11.4 words (1083 sentences)
+  average length, sentences of 6+ : 11.5 words (1089 sentences)
   longest sentence                : 25 words
   sentences longer than 25 words : 0
   forbidden words and patterns    : none
