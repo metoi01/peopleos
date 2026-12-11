@@ -78,7 +78,7 @@ I-1 (Module 4) was the working hypothesis, because it is the only module with "A
 
 ## RC-002 — Backend language
 
-PDF page 3: "Code should be Python or Go." Resolution: the backend is Python 3.12 with FastAPI. The browser client is TypeScript (React). We treat it as client-side presentation code, not as the "code" that this bullet limits. The instructor may decide that the browser client falls under the bullet. In that case, no server-rendered fallback is planned. We flag this here for transparency.
+PDF page 3: "Code should be Python or Go." Resolution: the backend is Python 3.12 with FastAPI. The browser client is TypeScript (React). We treat it as client-side presentation code, not as the "code" that this bullet limits. The instructor may decide that the browser client falls under the bullet. In that case, no server-rendered fallback is planned. We flag this here for transparency. Update 2026-12-11: the team will not ask the instructor for written approval. The PDF has one language sentence and none for the interface. The decision stays open; options and effort are in [`docs/FRONTEND_LANGUAGE_DECISION.md`](../FRONTEND_LANGUAGE_DECISION.md).
 
 ## RC-003 — Login page "adapted from Project #1"
 
