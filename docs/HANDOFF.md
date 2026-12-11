@@ -30,7 +30,7 @@ The PostgreSQL subset found a real test defect: two new test files left a sessio
 
 ## Left to do
 
-1. **Cut a tag** such as `submission-2026-12-11` on the commit that the report PDF was built from, and push it. Then the repository link in the e-mail does not move when `main` changes.
+1. **The tag `submission-2026-12-11` exists** (pushed). It marks the state that matches the report PDF and the slides. If `main` changes after this, either move the tag on purpose or point the e-mail at the tag: `https://github.com/metoi01/peopleos/tree/submission-2026-12-11`.
 2. **Report PDF for the e-mail.** Use `docs/report/PeopleOS_Report.pdf` and name it `CS411_Project2_Report.pdf`. Check it with `pdfinfo`: it must stay at 30 pages. Build with `sh docs/report/build.sh`. The folder `submission/` is git-ignored and may be old; do not use it without comparing it to `docs/report/PeopleOS_Report.pdf`.
 3. **No zip.** It is over 20 MB. The e-mail carries the repository link and the report PDF.
 4. **Optional:** the e-mail template is `docs/submission/EMAIL_TEMPLATE.md`.
