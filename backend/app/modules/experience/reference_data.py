@@ -250,17 +250,17 @@ Resignation is given in writing. Send your resignation letter to your line manag
 ## Notice period
 Corvane policy sets the notice period by length of service: up to 6 months of service, 2 weeks; from 6 months up to 1.5 years, 4 weeks; from 1.5 years up to 3 years, 6 weeks; over 3 years, 8 weeks. The notice period starts the day after the People team receives your letter. These periods are the fictional rules of this demo company, not legal advice; ask the People team what applies to you.
 ## Unused annual leave
-Unused annual leave is either taken during the notice period or paid out with your final salary. You and your manager agree which before the last working day. See the policy on offboarding and final pay for the rest of the leaving process.""",
+Unused annual leave is either taken during the notice period or paid out with your final pay. You and your manager agree which before the last working day. See the offboarding steps policy for the rest of the leaving process.""",
     },
     {
         "key": "offboarding-final-pay",
-        "title": "Offboarding and final pay",
+        "title": "Leaving the company: offboarding steps",
         "category": "offboarding",
         "visibility": "all",
         "summary": "Final salary, equipment return, access, exit interview and documents when you leave.",
         "body": """# Offboarding and final pay
-## Final salary and leave payment
-Your final salary and the payment for any unused annual leave are paid with the next regular payroll after your last working day.
+## Final pay and leave payment
+Your final pay, including the payment for any unused annual leave, arrives with the next regular payroll run after your last working day.
 ## Returning equipment
 Return all company equipment on or before your last working day: laptop, access card, keys and any other items on loan. Equipment remains company property.
 ## System access

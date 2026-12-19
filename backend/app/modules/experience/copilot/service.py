@@ -245,6 +245,14 @@ class CopilotService:
                     extra = self._expanded_terms(question, language)
                     if extra:
                         excerpts, citations = self._retrieve(p, question, intent, extra=extra)
+            # A model-backed provider answers a question the handbook cannot, from general
+            # knowledge and labelled so. Questions about the asker's own record keep their
+            # grounded answer; refused questions never reach this branch.
+            allow_general = (
+                self._provider.name != "deterministic"
+                and not excerpts
+                and intent in (Intent.POLICY, Intent.SMALL_TALK)
+            )
             comp = self._provider.compose(
                 CompositionRequest(
                     question=question,
@@ -253,6 +261,7 @@ class CopilotService:
                     facts=tuple(facts),
                     excerpts=tuple(excerpts),
                     language=language,
+                    allow_general=allow_general,
                 )
             )
             text, used = enforce_citations(comp.text, {c.ref for c in citations})
