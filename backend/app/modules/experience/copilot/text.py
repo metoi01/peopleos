@@ -197,9 +197,10 @@ def fold_tr(text: str) -> str:
 # that is also common in English is left out, and the Turkish letters themselves also count.
 _TR_MARKERS = re.compile(
     r"\b(izin|izni|tatil|maas|bordro|ucret|politika|yillik|hastalik|hakkim|haklarim|yan\s+hak|"
-    r"sigorta|tesekkur|yoneticim|mudurum|talep|basvuru)|"
+    r"sigorta|tesekkur|yoneticim|mudurum|talep|basvuru|istifa|ihbar|kidem|tazminat|isten|zimmet|"
+    r"mesai|masraf|harcirah|hamile|terfi|nasilsin|eyvallah|hosca|iyi\s+(gun|aksam|gece|sabah))|"
     r"\b(nedir|kac|kaldi|nasil|nerede|icin|gerekir|gerekli|kadar|hangi|benim|bana|merhaba|"
-    r"selam)\b",
+    r"selam|naber|lazim|napmam|gunaydin|sag\s*ol|gorusuruz|ne\s+haber)\b",
 )
 _TR_LETTERS = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
 
@@ -232,19 +233,37 @@ _TR_TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("analik", ("parental",)),
     ("babalik", ("parental",)),
     ("ebeveyn", ("parental",)),
-    ("evden", ("remote", "home")),
-    ("uzaktan", ("remote",)),
-    ("istifa", ("resign", "notice")),
+    ("evden", ("remote", "home", "work")),
+    ("uzaktan", ("remote", "work")),
+    ("istifa", ("resign", "resignation", "notice", "quit", "leaving", "offboarding")),
+    ("ihbar", ("notice", "period")),
+    ("kidem", ("severance", "final", "pay")),
+    ("tazminat", ("severance", "final", "pay")),
+    ("ayril", ("resign", "resignation", "notice", "leaving", "offboarding")),
+    ("zimmet", ("equipment", "return", "laptop")),
+    ("ekipman", ("equipment", "return", "laptop")),
+    ("hamile", ("parental", "maternity", "leave")),
+    ("annelik", ("parental", "maternity", "leave")),
+    ("masraf", ("expense", "expenses")),
+    ("harcirah", ("expense", "expenses")),
+    ("terfi", ("promotion", "compensation", "review")),
+    ("hakkim", ("entitlement",)),
+    ("haklar", ("entitlement",)),
+    ("hak", ("entitlement",)),
     ("politika", ("policy",)),
     ("harcama", ("expense",)),
     ("ozel", ("personal",)),
     ("oryantasyon", ("onboarding",)),
     ("ulasim", ("transport",)),
-    ("zam", ("raise", "compensation")),
+    ("zam", ("raise", "compensation", "review")),
 )
 _TR_PHRASES: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     (re.compile(r"\byan\s+hak"), ("benefit",)),
     (re.compile(r"\bilk\s+gun"), ("first", "day")),
+    (re.compile(r"\bisten\s+(cik|ayril|at)"), ("resign", "resignation", "notice", "quit")),
+    (re.compile(r"\bson\s+(maas|ucret)"), ("final", "pay")),
+    (re.compile(r"\bcikis\s+gorusme"), ("exit", "interview")),
+    (re.compile(r"\bfazla\s+mesai"), ("overtime",)),
 )
 
 
@@ -263,8 +282,9 @@ def query_tokens(text: str) -> list[str]:
         if turkish:
             folded = fold_tr(w)
             for prefix, terms in _TR_TERMS:
-                # "zam" (raise) must match whole: "zaman" means "time".
-                if folded == prefix or (prefix != "zam" and folded.startswith(prefix)):
+                # "zam" (raise) and "hak" (right) must match whole: "zaman" means "time",
+                # "hakkinda" means "about".
+                if folded == prefix or (prefix not in ("zam", "hak") and folded.startswith(prefix)):
                     out.extend(stem(x) for x in terms)
     if turkish:
         folded_text = fold_tr(text)

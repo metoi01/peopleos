@@ -9,7 +9,16 @@ VISIBILITY: dict[str, frozenset[Role]] = {
     "managers": frozenset({Role.MANAGER, Role.HR_SPECIALIST, Role.HR_ADMIN}),
     "hr": frozenset({Role.HR_SPECIALIST, Role.HR_ADMIN}),
 }
-CATEGORIES = ("leave", "payroll", "benefits", "workplace", "onboarding", "conduct", "management")
+CATEGORIES = (
+    "leave",
+    "payroll",
+    "benefits",
+    "workplace",
+    "onboarding",
+    "conduct",
+    "management",
+    "offboarding",
+)
 
 
 def visible_levels(p: Principal) -> list[str]:

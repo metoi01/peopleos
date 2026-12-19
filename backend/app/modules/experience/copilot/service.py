@@ -60,6 +60,7 @@ INTENT_CATEGORY = {
     Intent.PAYROLL: "payroll",
     Intent.BENEFITS: "benefits",
     Intent.ONBOARDING: "onboarding",
+    Intent.OFFBOARDING: "offboarding",
 }
 STATE_LABEL = {
     "pending_approval": "waiting for approval",
@@ -235,9 +236,15 @@ class CopilotService:
             )
         else:
             facts = self._facts(p, intent, language)
-            excerpts, citations = (
-                self._retrieve(p, question, intent) if intent is not Intent.SMALL_TALK else ([], [])
-            )
+            excerpts: list[Excerpt] = []
+            if intent is not Intent.SMALL_TALK:
+                excerpts, citations = self._retrieve(p, question, intent)
+                if not excerpts:
+                    # Only when the first try found nothing, and only a model-backed
+                    # provider answers: a second try with its English search words.
+                    extra = self._expanded_terms(question, language)
+                    if extra:
+                        excerpts, citations = self._retrieve(p, question, intent, extra=extra)
             comp = self._provider.compose(
                 CompositionRequest(
                     question=question,
@@ -373,6 +380,17 @@ class CopilotService:
                 facts.append(Fact("Next pay date", f"{pay:%A} {pay.day} {pay:%B %Y}"))
         elif intent is Intent.BENEFITS:
             facts += self._benefit_facts(emp_id, today, tr)
+        elif intent is Intent.OFFBOARDING:
+            # Unused annual leave is settled when someone leaves: the asker's own balance.
+            for b in self._dir.leave_balances(emp_id, today.year):
+                if b.leave_type != "annual":
+                    continue
+                left, total = _num(b.remaining_days), _num(b.entitled_days)
+                if tr:
+                    value = f"{b.year} yılında {total} günden {left} gün kaldı"
+                    facts.append(Fact("Yıllık izin", value))
+                else:
+                    facts.append(Fact("Annual leave", f"{left} of {total} days left in {b.year}"))
         elif intent in (Intent.REQUESTS, Intent.ONBOARDING):
             rows = self._wf.instances_of(p.user_id, limit=5)
             if intent is Intent.ONBOARDING:
@@ -417,8 +435,25 @@ class CopilotService:
             facts.append(Fact(b.plan_name, value))
         return facts
 
+    def _expanded_terms(self, question: str, language: str) -> list[str]:
+        """English search words from the provider for a question the rules could not match.
+
+        They only widen which policy chunk is looked up: the visibility filter and the
+        facts are untouched. Letters and digits only, at most 12; never logged or audited.
+        A provider error or timeout means no extra words."""
+        try:
+            raw = self._provider.expand_query(question, language)
+        except Exception:
+            return []
+        return tokens(raw)[:12]
+
     def _retrieve(
-        self, p: Principal, question: str, intent: Intent, k: int = 3
+        self,
+        p: Principal,
+        question: str,
+        intent: Intent,
+        k: int = 3,
+        extra: list[str] | None = None,
     ) -> tuple[list[Excerpt], list[Citation]]:
         rows = self._db.execute(
             select(XpPolicyChunk, XpPolicyDocument)
@@ -433,7 +468,7 @@ class CopilotService:
         if not rows:
             return [], []
         docs = [tokens(f"{d.title} {c.heading} {c.heading} {c.text}") for c, d in rows]
-        scored = bm25(query_tokens(question), docs)
+        scored = bm25([*query_tokens(question), *(extra or [])], docs)
         category = INTENT_CATEGORY.get(intent)
         ranked = sorted(
             (

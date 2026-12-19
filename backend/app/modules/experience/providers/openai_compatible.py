@@ -79,6 +79,9 @@ class OpenAICompatibleProvider:
         self._fallback = fallback
         self._transport = transport or _urllib_transport
 
+    def expand_query(self, question: str, language: str) -> str:
+        return ""  # query expansion is offered by the Anthropic adapter only
+
     def compose(self, request: CompositionRequest) -> Composition:
         # Nothing to ground an answer on (small talk, or no fact and no excerpt was found):
         # do not call the model. It would answer from its own knowledge, slowly, and the
