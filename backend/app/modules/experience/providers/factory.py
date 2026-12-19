@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from app.core.config import Settings
 from app.modules.experience.ports import LLMProvider
+from app.modules.experience.providers.anthropic_provider import AnthropicProvider
 from app.modules.experience.providers.deterministic import DeterministicProvider
 from app.modules.experience.providers.openai_compatible import OpenAICompatibleProvider
 
@@ -14,6 +15,14 @@ def build_llm_provider(settings: Settings) -> LLMProvider:
         assert settings.llm_base_url and settings.llm_model  # enforced by Settings
         return OpenAICompatibleProvider(
             base_url=settings.llm_base_url,
+            model=settings.llm_model,
+            api_key=settings.llm_api_key,
+            timeout=settings.llm_timeout_seconds,
+            fallback=deterministic,
+        )
+    if settings.llm_provider == "anthropic":
+        assert settings.llm_model and settings.llm_api_key  # enforced by Settings
+        return AnthropicProvider(
             model=settings.llm_model,
             api_key=settings.llm_api_key,
             timeout=settings.llm_timeout_seconds,

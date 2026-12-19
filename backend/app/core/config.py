@@ -52,8 +52,10 @@ class Settings(BaseSettings):
 
     # Module 4 — HR Copilot. "deterministic" needs no network and is the default;
     # "openai_compatible" sends only the question, the asker's own facts and policy
-    # excerpts to the configured endpoint (ADR-007, ADR-011).
-    llm_provider: Literal["deterministic", "openai_compatible"] = "deterministic"
+    # excerpts to the configured endpoint (ADR-007, ADR-011). "anthropic" sends the same data
+    # to the Anthropic API through the official SDK; it needs only LLM_API_KEY (LLM_MODEL
+    # defaults to claude-haiku-5-5, LLM_BASE_URL is not used).
+    llm_provider: Literal["deterministic", "openai_compatible", "anthropic"] = "deterministic"
     llm_base_url: str | None = None
     llm_model: str | None = None
     llm_api_key: str | None = None
@@ -96,6 +98,10 @@ class Settings(BaseSettings):
                 )
         if self.llm_provider == "openai_compatible" and not (self.llm_base_url and self.llm_model):
             raise ValueError("PEOPLEOS_LLM_BASE_URL and PEOPLEOS_LLM_MODEL are required")
+        if self.llm_provider == "anthropic":
+            if not self.llm_api_key:
+                raise ValueError("PEOPLEOS_LLM_API_KEY is required")
+            self.llm_model = self.llm_model or "claude-haiku-5-5"
         if self.access_provisioner == "webhook":
             self._check_access_webhook()
         return self
