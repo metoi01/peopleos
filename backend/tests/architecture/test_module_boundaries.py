@@ -186,6 +186,7 @@ def test_every_unlisted_module_file_that_is_pure_is_a_known_infrastructure_file(
     """
     layers = {"api", "service", "models", "repository", "adapters", "seed", "deps", "schemas"}
     known_pure_infrastructure = {
+        "app.modules.experience.providers.anthropic_provider",
         "app.modules.experience.providers.deterministic",
         "app.modules.experience.providers.factory",
         "app.modules.experience.providers.openai_compatible",
