@@ -238,6 +238,40 @@ Salary reviews take place in February. Increases are proposed by managers within
 ## Confidentiality
 Individual compensation data is visible only to the employee and the People team. Managers receive budget totals, not their reports' salaries.""",
     },
+    {
+        "key": "resignation-notice",
+        "title": "Resignation and notice period",
+        "category": "offboarding",
+        "visibility": "all",
+        "summary": "How to resign, how long the notice period is and what happens to unused leave.",
+        "body": """# Resignation and notice period
+## How to resign
+Resignation is given in writing. Send your resignation letter to your line manager and to the People team. The People team confirms receipt within 3 working days and agrees your last working day with you and your manager.
+## Notice period
+Corvane policy sets the notice period by length of service: up to 6 months of service, 2 weeks; from 6 months up to 1.5 years, 4 weeks; from 1.5 years up to 3 years, 6 weeks; over 3 years, 8 weeks. The notice period starts the day after the People team receives your letter. These periods are the fictional rules of this demo company, not legal advice; ask the People team what applies to you.
+## Unused annual leave
+Unused annual leave is either taken during the notice period or paid out with your final salary. You and your manager agree which before the last working day. See the policy on offboarding and final pay for the rest of the leaving process.""",
+    },
+    {
+        "key": "offboarding-final-pay",
+        "title": "Offboarding and final pay",
+        "category": "offboarding",
+        "visibility": "all",
+        "summary": "Final salary, equipment return, access, exit interview and documents when you leave.",
+        "body": """# Offboarding and final pay
+## Final salary and leave payment
+Your final salary and the payment for any unused annual leave are paid with the next regular payroll after your last working day.
+## Returning equipment
+Return all company equipment on or before your last working day: laptop, access card, keys and any other items on loan. Equipment remains company property.
+## System access
+Your accounts and building access are closed at the end of your last working day.
+## Exit interview
+The People team offers an exit interview in your last week. It is a conversation about your experience and is not part of any reference.
+## Health insurance
+Your company health insurance ends on your last working day. Ask the People team about continuing cover on your own.
+## Reference and employment certificate
+Ask for an employment certificate or a reference through a Document approval request, before or after your last working day.""",
+    },
 ]
 
 SKILLS: list[tuple[str, str, str]] = [

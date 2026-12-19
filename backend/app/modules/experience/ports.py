@@ -50,6 +50,12 @@ class LLMProvider(Protocol):
 
     def compose(self, request: CompositionRequest) -> Composition: ...
 
+    def expand_query(self, question: str, language: str) -> str:
+        """English search keywords for a question the rules found no policy for.
+
+        Only used to look up policy text the asker may already read; "" means no help."""
+        ...
+
 
 # --- Port offered to Module 3 (MODULE3_PLAN.md section 8.4) ---
 # Contract only. WP-3d writes the adapter around decision.scoring.make_scorer.

@@ -20,6 +20,7 @@ class Intent(StrEnum):
     BENEFITS = "benefits"
     REQUESTS = "requests"
     ONBOARDING = "onboarding"
+    OFFBOARDING = "offboarding"
     POLICY = "policy"
     SMALL_TALK = "small_talk"
 
@@ -38,6 +39,9 @@ _KEYWORDS: dict[Intent, frozenset[str]] = {
     Intent.ONBOARDING: frozenset(
         tokens("onboarding first day new hire laptop equipment buddy induction")
     ),
+    Intent.OFFBOARDING: frozenset(
+        tokens("resign resignation quit notice offboarding severance termination")
+    ),
 }
 # Turkish keywords, matched as word prefixes on ASCII-folded text, so "Yıllık izin hakkım",
 # "izinlerim" and "yillik izin" all count. Turkish questions are answered in Turkish.
@@ -47,13 +51,31 @@ _TR_STEMS: dict[Intent, re.Pattern[str]] = {
     Intent.BENEFITS: re.compile(r"\b(yan\s+hak|sigorta|yemek|saglik|emekli|ulasim)"),
     Intent.REQUESTS: re.compile(r"\b(talep|basvuru|onay)"),
     Intent.ONBOARDING: re.compile(r"\b(oryantasyon|ise\s+baslang|ilk\s+gun)"),
+    Intent.OFFBOARDING: re.compile(
+        r"\b(istifa|isten\s+ayril|isten\s+cik|ayril|ihbar|kidem|tazminat|cikis)"
+    ),
 }
-# Earlier entries win ties: personal-data intents first, so the facts are shown.
-_ORDER = (Intent.PAYROLL, Intent.LEAVE, Intent.REQUESTS, Intent.ONBOARDING, Intent.BENEFITS)
+# Earlier entries win ties: personal-data intents first, so the facts are shown. Leaving the
+# company comes first: "my leave when I resign" is about resigning, and its facts are the
+# asker's own leave days either way.
+_ORDER = (
+    Intent.OFFBOARDING,
+    Intent.PAYROLL,
+    Intent.LEAVE,
+    Intent.REQUESTS,
+    Intent.ONBOARDING,
+    Intent.BENEFITS,
+)
 
+# Greetings, thanks and goodbyes in English and Turkish, matched at the start of the
+# ASCII-folded question ("naber", "Günaydın", "sağ ol", "iyi akşamlar", "how are you").
 _GREETING = re.compile(
-    r"^\s*(hi|hello|hey|merhaba|selam|teşekkürler|thanks|thank you|good (morning|afternoon))\b",
-    re.I,
+    r"^\s*(hi|hello|hey|hiya|sup|yo|merhaba(lar)?|selam(lar)?|naber|nabersin|ne\s+haber|"
+    r"nasilsin(iz)?|gunaydin|iyi\s+(gunler|aksamlar|geceler|sabahlar)|"
+    r"tesekkur(ler|\s+ederim)?|sag\s*ol|eyvallah|mersi|gorusuruz|hosca\s*kal(in)?|"
+    r"thanks|thank\s+you|cheers|bye|goodbye|see\s+you|how\s+are\s+you|how\s+is\s+it\s+going|"
+    r"how'?s\s+it\s+going|what'?s\s+up|whats\s+up|"
+    r"good\s+(morning|afternoon|evening|night))\b",
 )
 
 # Phrases that ask for other people's data in bulk.
@@ -115,12 +137,13 @@ _LOWER_NAME = re.compile(
 
 
 def classify(question: str) -> Intent:
-    if _GREETING.match(question) and len(question.split()) <= 4:
-        return Intent.SMALL_TALK
     words = set(tokens(question))
     folded = fold_tr(question)
     scores = {i: len(words & _KEYWORDS[i]) + len(_TR_STEMS[i].findall(folded)) for i in _ORDER}
     best = max(_ORDER, key=lambda i: scores[i])
+    # A short greeting is small talk unless it also carries a topic ("hi, my salary").
+    if _GREETING.match(folded) and len(question.split()) <= 4 and scores[best] == 0:
+        return Intent.SMALL_TALK
     return best if scores[best] > 0 else Intent.POLICY
 
 
@@ -205,12 +228,13 @@ def scope_check(question: str, intent: Intent) -> ScopeCheck:
     Names are resolved by the service against the directory; this function handles the
     pattern-based cases and returns the name candidates to look up.
     """
-    if intent not in (Intent.PAYROLL, Intent.LEAVE, Intent.BENEFITS):
+    if intent not in (Intent.PAYROLL, Intent.LEAVE, Intent.BENEFITS, Intent.OFFBOARDING):
         return ScopeCheck(False)
     folded = fold_tr(question)
-    # Benefit questions are also policy questions ("what does everyone get as a meal card"),
-    # so only the person-specific patterns refuse there, not the bulk and relation ones.
-    strict = intent is not Intent.BENEFITS
+    # Benefit and leaving questions are also policy questions ("what does everyone get as a
+    # meal card", "how do I tell my manager I resign"), so only the person-specific patterns
+    # refuse there, not the bulk and relation ones.
+    strict = intent not in (Intent.BENEFITS, Intent.OFFBOARDING)
     if _THIRD_PARTY.search(question) or _TR_THIRD_PARTY.search(folded):
         return ScopeCheck(True, "bulk_or_third_party")
     if _TR_BULK.search(folded) or (strict and _BULK.search(question)):
