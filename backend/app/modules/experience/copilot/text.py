@@ -175,6 +175,7 @@ SYNONYMS: dict[str, tuple[str, ...]] = {
     "maternity": ("parental",),
     "paternity": ("parental",),
     "salary": ("pay",),
+    "payday": ("pay", "date"),
     "paycheck": ("pay", "payslip"),
     "gym": ("wellbeing",),
     "laptop": ("equipment",),
@@ -248,7 +249,7 @@ _TR_TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("harcirah", ("expense", "expenses")),
     ("terfi", ("promotion", "compensation", "review")),
     ("hakkim", ("entitlement",)),
-    ("haklar", ("entitlement",)),
+    ("haklarim", ("entitlement",)),
     ("hak", ("entitlement",)),
     ("politika", ("policy",)),
     ("harcama", ("expense",)),
@@ -273,15 +274,20 @@ def query_tokens(text: str) -> list[str]:
     A Turkish question is also expanded into the English policy vocabulary."""
     out: list[str] = []
     turkish = is_turkish(text)
+    previous = ""
     for m in _WORD.findall(text):
         w = m.lower()
+        # Fold the original word: "İstifa".lower() leaves a combining dot that breaks the match.
+        folded = fold_tr(m)
+        before, previous = previous, folded
         if w in STOPWORDS:
             continue
         out.append(stem(w))
         out.extend(stem(x) for x in SYNONYMS.get(w, ()))
         if turkish:
-            folded = fold_tr(w)
             for prefix, terms in _TR_TERMS:
+                if before == "yan" and prefix.startswith("hak"):
+                    continue  # "yan hak" is a benefit, not an entitlement
                 # "zam" (raise) and "hak" (right) must match whole: "zaman" means "time",
                 # "hakkinda" means "about".
                 if folded == prefix or (prefix not in ("zam", "hak") and folded.startswith(prefix)):

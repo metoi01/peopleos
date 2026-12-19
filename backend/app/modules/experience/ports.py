@@ -36,6 +36,9 @@ class CompositionRequest:
     facts: tuple[Fact, ...]
     excerpts: tuple[Excerpt, ...]
     language: str = "en"  # "en" or "tr": the language of the question, and of the answer
+    # True when no policy excerpt was found and a model-backed provider may answer from
+    # general knowledge, labelled as such. Never set for refused questions.
+    allow_general: bool = False
 
 
 @dataclass(frozen=True)
